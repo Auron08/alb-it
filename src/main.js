@@ -49,6 +49,20 @@ links.forEach((a) => {
   if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
 });
 
+// ───── Hero: flüssiger Hintergrund in den Markenfarben ─────
+const liquidBox = document.querySelector('.hero__liquid');
+if (liquidBox) {
+  import('./liquid.js').then(({ initLiquidEther }) => {
+    initLiquidEther(liquidBox, {
+      colors: ['#8F1838', '#D8D8D8'], // Bordeaux, bei schneller Bewegung Silber
+      mouseForce: 20, cursorSize: 100, persistence: 0.75, autoDemo: true, autoSpeed: 0.5,
+      autoIntensity: 2.2, intensity: 1.6, viscosity: 0, resolution: window.innerWidth < 760 ? 0.35 : 0.5,
+      clickBurst: true, bounceEdges: false, intro: true, lightMode: false,
+    });
+    liquidBox.classList.add('is-ready');
+  }).catch(() => {});
+}
+
 // ───── Hero: 3D-Logo nachladen (Text steht sofort) ─────
 const heroCanvas = document.querySelector('.hero__canvas');
 let scene = null;
@@ -64,7 +78,7 @@ if (!reduced) {
   // Scroll durch den Hero
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: (s) => scene?.setProgress(s.progress) } })
     .to('.hero__copy', { yPercent: -30, opacity: 0, ease: 'none' }, 0)
-    .to('.hero__glow', { scale: 1.4, opacity: 0.4, ease: 'none' }, 0);
+    .to('.hero__liquid', { opacity: 0.35, ease: 'none' }, 0);
 
   // schwebende Karten: Tiefe beim Scrollen + Maus
   document.querySelectorAll('.floater').forEach((f) => {

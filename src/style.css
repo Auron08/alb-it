@@ -83,6 +83,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hero { position: relative; min-height: max(100svh, 720px); display: grid; align-items: center; padding: 120px var(--pad) 80px; overflow: hidden; isolation: isolate; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.6s ease; }
 .hero__canvas.is-ready { opacity: 1; }
+.hero__liquid { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.4s ease; }
+.hero__liquid.is-ready { opacity: 1; }
+.liquid-ether { overflow: hidden; }
+.liquid-ether__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .hero__glow { position: absolute; z-index: -2; left: 72%; top: 52%; width: min(1000px, 120vw); aspect-ratio: 1.2; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(143, 24, 56, .45), rgba(143, 24, 56, .08) 55%, transparent 75%); filter: blur(20px); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(transparent, var(--black)); z-index: -1; pointer-events: none; }
 .hero__copy { position: relative; width: 100%; max-width: var(--max); margin: 0 auto; }
