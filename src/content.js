@@ -124,9 +124,9 @@ export const leistungen = [
 // Dateien in den Ordner public/konzepte/ legen. Reihenfolge = Reihenfolge in der Galerie.
 export const konzepte = [
   { bild: 'konzepte/lumen.webp', video: 'konzepte/lumen-vorschau.mp4', videoGross: 'konzepte/lumen.mp4', titel: 'Immobilienmakler', untertitel: 'Konzeptdesign · Objektseite „Haus am Waldrand“', alt: 'Konzeptdesign einer Makler-Website: Objektseite Haus am Waldrand' },
+  { bild: 'konzepte/blaupause.webp', video: 'konzepte/blaupause-vorschau.mp4', videoGross: 'konzepte/blaupause.mp4', titel: 'Café', untertitel: 'Konzeptdesign · Café „Blaupause“', alt: 'Konzeptdesign einer Café-Website: Café Blaupause' },
   { bild: 'konzepte/restaurant.webp', titel: 'Restaurant', untertitel: 'Konzeptdesign · Speisekarte, Reservierung, Öffnungszeiten', alt: 'Konzeptdesign einer Restaurant-Website' },
   { bild: 'konzepte/bar.webp', titel: 'Bar', untertitel: 'Konzeptdesign · Events, Getränkekarte, Tischreservierung', alt: 'Konzeptdesign einer Bar-Website' },
-  { bild: 'konzepte/blaupause.webp', video: 'konzepte/blaupause-vorschau.mp4', videoGross: 'konzepte/blaupause.mp4', titel: 'Café', untertitel: 'Konzeptdesign · Café „Blaupause“', alt: 'Konzeptdesign einer Café-Website: Café Blaupause' },
 ];
 
 // ───────── Ablauf ─────────
