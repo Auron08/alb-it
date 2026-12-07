@@ -92,7 +92,21 @@ let scene = null;
 const startScene = () => import('./scene.js').then((m) => m.initScene(heroCanvas, { reduced })).then((s) => { scene = s; }).catch(() => {});
 ('requestIdleCallback' in window) ? requestIdleCallback(startScene, { timeout: 900 }) : setTimeout(startScene, 300);
 
+// ───── 3D-Studio unter dem Hero: erst laden, wenn es in die Nähe kommt ─────
+const studio = document.querySelector('[data-studio]');
+if (studio) {
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    import('./studio.js').then((m) => m.initStudio(studio, { reduced })).catch(() => studio.classList.add('is-fallback'));
+  }, { rootMargin: '600px 0px' });
+  io.observe(studio);
+}
+
 if (!reduced) {
+  // 3D-Studio fährt beim Scrollen leicht herein
+  gsap.from('.st', { y: 80, scale: 0.97, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.studio-sec', start: 'top 90%', end: 'top 35%', scrub: 1 } });
+
   // Einstieg
   gsap.from('.hero__title .line', { yPercent: 110, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
   gsap.from('.hero .label, .hero__lead, .hero__actions', { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.45 });
