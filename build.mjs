@@ -107,6 +107,57 @@ const html = {
     k.whatsapp ? `      <a href="https://wa.me/${esc(k.whatsapp.replace(/\D/g, '').replace(/^0/, '49'))}"><span>WhatsApp</span>${esc(k.whatsapp)}</a>` : '',
   ].filter(Boolean).join('\n'),
 
+  aktion: (() => {
+    const a = C.aktion;
+    if (!a || !a.aktiv) return '';
+    return `<button class="gift" type="button" aria-haspopup="dialog" aria-controls="aktion" aria-label="${esc(a.badge)}: ${esc(a.titel)} – Details öffnen">
+  <span class="gift__tag" aria-hidden="true">${esc(a.badge)}</span>
+  <span class="gift__body" aria-hidden="true">
+    <svg class="gift__svg" viewBox="0 0 120 120" width="120" height="120">
+      <defs>
+        <linearGradient id="giftF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e4e8"/></linearGradient>
+        <linearGradient id="giftS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6d6db"/><stop offset="1" stop-color="#b9b9c0"/></linearGradient>
+        <linearGradient id="giftT" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+        <linearGradient id="giftR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2345e"/><stop offset=".55" stop-color="#8F1838"/><stop offset="1" stop-color="#5e0f25"/></linearGradient>
+        <radialGradient id="giftSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="62" cy="106" rx="44" ry="7" fill="url(#giftSh)"/>
+      <path d="M22 58h64v46H22z" fill="url(#giftF)"/>
+      <path d="M86 58l14-8v46l-14 8z" fill="url(#giftS)"/>
+      <path d="M48 58h12v46H48z" fill="url(#giftR)"/>
+      <path d="M90 55.7l6-3.4v46l-6 3.4z" fill="#741330"/>
+      <path d="M18 44h72v14H18z" fill="url(#giftF)"/>
+      <path d="M90 44l14-8v14l-14 8z" fill="url(#giftS)"/>
+      <path d="M18 44l14-8h72l-14 8z" fill="url(#giftT)"/>
+      <path d="M46 44h16v14H46z" fill="url(#giftR)"/>
+      <path d="M94 41.7l6-3.4v14l-6 3.4z" fill="#741330"/>
+      <path d="M46 44l14-8h16l-14 8z" fill="#a52047"/>
+      <path d="M21.5 42h72l7-4h-72z" fill="#a52047"/>
+      <path d="M18 58h72" stroke="#000" stroke-opacity=".08"/>
+      <path d="M61 40c-9-15-27-12-19-1 4 4 12 3 19 1z" fill="url(#giftR)"/>
+      <path d="M61 40c8-16 27-14 20-3-4 5-12 5-20 3z" fill="url(#giftR)"/>
+      <path d="M61 40l-11 10 4 1 7-9zM61 40l9 11 3-2-10-9z" fill="#741330"/>
+      <ellipse cx="61" cy="40" rx="5.5" ry="4.2" fill="#b02a52"/>
+      <path d="M45 33c3-3 8-3 11 1" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="gift__badge">10&nbsp;%</span>
+  </span>
+</button>
+<dialog class="promo" id="aktion" aria-labelledby="promo-title" aria-describedby="promo-text">
+  <button class="promo__close" type="button" aria-label="Schließen">×</button>
+  <span class="promo__glow" aria-hidden="true"></span>
+  <p class="promo__badge"><span aria-hidden="true">🎁</span> ${esc(a.badge)}</p>
+  <h2 id="promo-title" class="promo__title">${esc(a.titel)}</h2>
+  <p id="promo-text" class="promo__text">${esc(a.text)}</p>
+  ${a.gueltig ? `<p class="promo__meta">${esc(a.gueltig)}</p>` : ''}
+  <div class="promo__actions">
+    <a class="btn btn--accent" href="#kontakt" data-anfrage data-aktion="${esc(a.kennwort)}">${esc(a.button)} <span class="btn__dot" aria-hidden="true">→</span></a>
+    <button class="promo__copy" type="button" data-copy="${esc(a.kennwort)}">Hinweis kopieren: <b>${esc(a.kennwort)}</b></button>
+  </div>
+  ${a.bedingungen ? `<p class="promo__small">${esc(a.bedingungen)}</p>` : ''}
+</dialog>`;
+  })(),
+
 };
 
 let index = readFileSync('src/index.template.html', 'utf8');

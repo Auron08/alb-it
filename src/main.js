@@ -5,6 +5,7 @@ import { initAnfrage } from './anfrage.js';
 import { initShinyText } from './shiny.js';
 import { initAccordionGallery } from './accordion.js';
 import { initJellyNav } from './jelly.js';
+import { initGift } from './gift.js';
 import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -36,6 +37,7 @@ document.querySelectorAll('a[href^="#"]:not([data-anfrage])').forEach((a) => {
 });
 
 initAnfrage({ lenis });
+initGift({ lenis, reduced });
 
 // Navigation: beim Runterscrollen ausblenden, beim Hochscrollen zeigen
 const nav = document.querySelector('.nav');

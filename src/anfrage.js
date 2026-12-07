@@ -20,10 +20,12 @@ export function initAnfrage({ lenis } = {}) {
   let answers = {};
   let step = 0;
   let opener = null;
+  let aktion = null;   // z. B. 'Weihnachts-Empfehlung 10 %', wenn über das Geschenk geöffnet
   const steps = () => [...QUESTIONS, { id: 'kontakt' }];
 
-  function open(paket) {
+  function open(paket, promo) {
     answers = {};
+    aktion = promo || null;
     step = 0;
     if (paket) { answers.paket = paket; step = 1; }
     opener = document.activeElement;
@@ -39,7 +41,7 @@ export function initAnfrage({ lenis } = {}) {
   backBtn.addEventListener('click', () => { if (step > 0) { step--; render(); } });
 
   document.querySelectorAll('[data-anfrage]').forEach((el) => {
-    el.addEventListener('click', (e) => { e.preventDefault(); open(el.dataset.anfrage || null); });
+    el.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('aktion')?.close?.(); open(el.dataset.anfrage || null, el.dataset.aktion || null); });
   });
 
   function render() {
@@ -91,12 +93,14 @@ export function initAnfrage({ lenis } = {}) {
     body.querySelectorAll('.wizard-form input:not([type=checkbox])').forEach((i) => { keep[i.name] = i.value; });
     body.innerHTML = `
       <h2 id="wizard-title" tabindex="-1">Wie darf ich Sie erreichen?</h2>
+      ${aktion ? `<p class="wizard__promo"><span aria-hidden="true">🎁</span> ${esc(aktion)} wird mitgeschickt</p>` : ''}
       <div class="ways" role="group" aria-label="Kontaktweg">${WAYS.map((w) => `<button type="button" class="way" aria-pressed="${w === way}">${w}</button>`).join('')}</div>
       <p class="wizard__hint">Ich melde mich ${wayText} mit einer ersten Einschätzung.</p>
       <form class="wizard-form" novalidate>
         <p class="hp"><label>Bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label><span>Ihr Name</span><input name="name" autocomplete="name" required></label>
         <label><span>Betrieb (optional)</span><input name="firma" autocomplete="organization"></label>
+        ${aktion ? '<label><span>Wen empfehlen Sie? (Name)</span><input name="empfehlung" autocomplete="off"></label>' : ''}
         ${phone
           ? `<label><span>${way === 'WhatsApp' ? 'Handynummer für WhatsApp' : 'Telefonnummer'}</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>`
           : '<label><span>E-Mail-Adresse</span><input name="email" type="email" autocomplete="email" required></label>'}
@@ -131,7 +135,7 @@ export function initAnfrage({ lenis } = {}) {
       if (fd.get('bot-field')) { renderThanks(wayText); return; } // Spam-Bot: still „erfolgreich“
       const data = {
         access_key: formular.web3formsKey,
-        subject: `Neue Projektanfrage: ${answers.paket || 'alb-it'}`,
+        subject: `${aktion ? `[${aktion}] ` : ''}Neue Projektanfrage: ${answers.paket || 'alb-it'}`,
         from_name: 'alb-it Website',
         Name: fd.get('name') || '',
         Betrieb: fd.get('firma') || '',
@@ -140,6 +144,7 @@ export function initAnfrage({ lenis } = {}) {
         Email: fd.get('email') || '',
         Einwilligung: 'ja',
       };
+      if (aktion) { data.Aktion = aktion; data['Empfohlene Person'] = fd.get('empfehlung') || ''; }
       if (fd.get('email')) data.replyto = fd.get('email');
       fragen.forEach((f) => { const v = answers[f.id]; data[f.titel] = Array.isArray(v) ? v.join(', ') : (v || ''); });
 

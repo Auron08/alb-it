@@ -153,3 +153,17 @@ export const fragen = [
   { id: 'funktionen', titel: 'Was soll Ihre Website können?', mehrfach: true, antworten: ['Anfragen über ein Formular', 'Reservierung oder Termine', 'Speisekarte oder Angebote zeigen', 'Immobilien oder Projekte zeigen', 'Bei Google gefunden werden (SEO)', 'Weiß ich noch nicht'] },
   { id: 'zeitraum', titel: 'Wann soll die Website online sein?', antworten: ['So bald wie möglich', 'In den nächsten 1–2 Monaten', 'Später, ich informiere mich erst'] },
 ];
+
+// ───────── Aktion: Geschenk unten rechts + Pop-up ─────────
+// aktiv: false blendet Geschenk und Pop-up komplett aus.
+// gueltig / bedingungen: leer lassen = wird nicht angezeigt.
+export const aktion = {
+  aktiv: true,
+  badge: 'Weihnachts-Special',
+  titel: '10 % Rabatt für Sie & Ihren Freund',
+  text: 'Bringen Sie einen Freund, Bekannten oder Geschäftspartner für eine neue Website zu mir und sichern Sie sich 10 % Rabatt auf Ihr eigenes Projekt. Einfach bei der Anfrage kurz den Namen nennen.',
+  button: 'Anfrage mit 10 %-Bonus starten',
+  kennwort: 'Weihnachts-Empfehlung 10 %',
+  gueltig: '',      // z. B. 'Gültig für Anfragen bis 31.01.2027'
+  bedingungen: '',  // z. B. 'Gilt auf den Preis der Website-Erstellung, nicht auf Hosting & Betreuung.'
+};
