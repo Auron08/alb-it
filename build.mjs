@@ -21,9 +21,7 @@ const bilder = {
 };
 
 const html = {
-  konzepte: C.konzepte.map((c) => /\.(mp4|webm|mov|m4v)$/i.test(c.bild)
-    ? `    <video src="${esc(c.bild)}" ${c.poster ? `poster="${esc(c.poster)}" ` : ''}muted loop playsinline autoplay></video>`
-    : `    <img src="${esc(c.bild)}" alt="${esc(c.alt || c.titel)}" loading="lazy">`).join('\n'),
+  konzepte: C.konzepte.map((c) => `    <img src="${esc(c.bild)}" alt="${esc(c.alt || c.titel)}" loading="lazy">`).join('\n'),
 
   leistungen: C.leistungen.map((l) => `    <article class="tile${l.breit ? ' tile--wide' : ''}${l.halb ? ' tile--half' : ''}">
       ${bilder[l.bild] || ''}

@@ -82,12 +82,12 @@ export const leistungen = [
 ];
 
 // ───────── Referenzen / Konzeptdesigns (Akkordeon-Galerie) ─────────
-// Jede Karte ist ein Bild ODER ein Video. Dateien in den Ordner public/konzepte/ legen und hier eintragen.
-//   Bild:  bild: 'konzepte/restaurant.webp'
-//   Video: bild: 'konzepte/restaurant.mp4'  (wird stumm in Schleife abgespielt; .mp4 oder .webm)
-//          optional poster: 'konzepte/restaurant.webp' (Standbild, bis das Video geladen ist)
-// Optional link: 'https://…' – Klick auf die geöffnete Karte führt dorthin (z. B. echte Kundenseite).
-// Reihenfolge = Reihenfolge in der Galerie. Einträge einfach hinzufügen, löschen oder tauschen.
+// bild:  Standbild der Karte (Pflicht), z. B. 'konzepte/restaurant.webp'
+// video: optional, z. B. 'konzepte/restaurant.mp4' – läuft stumm, sobald man auf die Karte zielt,
+//        und öffnet sich beim Klick groß mit Ton und Steuerung (bis zum Ende ansehbar).
+//        Ohne video öffnet der Klick das Bild groß.
+// link:  optional, z. B. 'https://kunde.de' – zeigt in der Großansicht „Website ansehen“.
+// Dateien in den Ordner public/konzepte/ legen. Reihenfolge = Reihenfolge in der Galerie.
 export const konzepte = [
   { bild: 'konzepte/immobilien.webp', titel: 'Immobilienmakler', untertitel: 'Konzeptdesign · Objektsuche, Bewertung, Exposés', alt: 'Konzeptdesign einer Makler-Website' },
   { bild: 'konzepte/restaurant.webp', titel: 'Restaurant', untertitel: 'Konzeptdesign · Speisekarte, Reservierung, Öffnungszeiten', alt: 'Konzeptdesign einer Restaurant-Website' },
