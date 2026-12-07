@@ -611,6 +611,7 @@ export function initLiquidEther(container, options = {}) {
       };
 
       const onPointerMove = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return; // Touch: kein Aufwirbeln beim Wischen/Tippen
         const spot = locate(event);
         pointer.inside = spot.inside;
         if (!spot.inside) {
@@ -640,6 +641,7 @@ export function initLiquidEther(container, options = {}) {
       };
 
       const onPointerDown = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
         const s = settings;
         const spot = locate(event);
         if (!spot.inside) return;

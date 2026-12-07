@@ -99,7 +99,7 @@ if (liquidBox) {
       colors: ['#8F1838', '#D8D8D8'], // Bordeaux, bei schneller Bewegung Silber
       mouseForce: 20, cursorSize: 100, persistence: 0.75, autoDemo: true, autoSpeed: 0.5,
       autoIntensity: 2.2, intensity: 1.6, viscosity: 0, resolution: window.innerWidth < 760 ? 0.35 : 0.5,
-      clickBurst: true, bounceEdges: false, intro: true, lightMode: false,
+      clickBurst: false, bounceEdges: false, intro: true, lightMode: false,
     });
     liquidBox.classList.add('is-ready');
   }).catch(() => {});

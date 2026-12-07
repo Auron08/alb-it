@@ -723,8 +723,8 @@ em { font-style: normal; }  /* Überschriften: eine Schrift, kein Mix */
 
 /* ───────── Hero: 3-Sekunden-Aufmerksamkeits-Radar ───────── */
 .radar-mod { position: relative; padding: 22px; border-radius: 24px; border: 1px solid rgba(255,255,255,.08);
-  background: radial-gradient(120% 80% at 20% 30%, rgba(143,24,56,.10), transparent 60%), linear-gradient(180deg, rgba(14,14,17,.92), rgba(7,7,9,.94));
-  box-shadow: 0 50px 120px -50px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  background: radial-gradient(120% 80% at 20% 30%, rgba(143,24,56,.10), transparent 60%), linear-gradient(180deg, #0e0e11, #070709);
+  box-shadow: 0 50px 120px -50px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05); isolation: isolate; }
 .radar-mod__head { display: grid; gap: 6px; padding: 2px 4px 16px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .radar-mod__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .radar-mod__live { width: 7px; height: 7px; border-radius: 50%; background: var(--bordeaux-hi); box-shadow: 0 0 0 3px rgba(143,24,56,.25); }
