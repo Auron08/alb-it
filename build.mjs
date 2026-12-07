@@ -2,6 +2,7 @@
 // Inhalte kommen aus src/content.js, Konzepte aus /konzepte, das Gerüst aus src/index.template.html.
 import { build } from 'esbuild';
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'fs';
+import { createHash } from 'crypto';
 import * as C from './src/content.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -240,8 +241,13 @@ mkdirSync('dist');
 await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, splitting: true, format: 'esm', outdir: 'dist', target: 'es2020', entryNames: '[name]', chunkNames: 'chunks/[name]-[hash]' });
 await build({ entryPoints: ['src/style.css'], bundle: true, minify: true, outfile: 'dist/style.css', external: ['fonts/*'] });
 cpSync('public', 'dist', { recursive: true });
-writeFileSync('dist/index.html', index);
-writeFileSync('dist/impressum.html', impressum);
-writeFileSync('dist/datenschutz.html', datenschutz);
+// Cache-Busting: neue Version = neuer Dateiname-Zusatz, damit Browser nie alte CSS/JS mit neuem HTML mischen
+const v = (f) => createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8);
+const bust = (html) => html
+  .replace('href="style.css"', `href="style.css?v=${v('dist/style.css')}"`)
+  .replace('src="main.js"', `src="main.js?v=${v('dist/main.js')}"`);
+writeFileSync('dist/index.html', bust(index));
+writeFileSync('dist/impressum.html', bust(impressum));
+writeFileSync('dist/datenschutz.html', bust(datenschutz));
 const left = (index.match(/<!--@/g) || []).length;
 console.log(left ? `Achtung: ${left} Platzhalter nicht ersetzt` : 'fertig: dist/');
