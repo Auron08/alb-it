@@ -104,6 +104,18 @@ ${C.zusaetze.map((z) => `    <article class="extra">
 
   faq: C.faq.map((f) => `    <details><summary>${esc(f.frage)}</summary><p>${esc(f.antwort)}</p></details>`).join('\n'),
 
+  menue: `<div class="staggered-menu-wrapper fixed-wrapper" data-position="right" style="--sm-accent:#8f1838">
+  <div class="sm-prelayers" aria-hidden="true"><div class="sm-prelayer" style="background:#2a0b15"></div><div class="sm-prelayer" style="background:#8f1838"></div></div>
+  <aside id="staggered-menu-panel" class="staggered-menu-panel" aria-label="Menü" aria-hidden="true" inert>
+    <div class="sm-panel-inner">
+      <ul class="sm-panel-list" role="list" data-numbering>
+${C.menue.map((m, i) => `        <li class="sm-panel-itemWrap"><a class="sm-panel-item" href="${esc(m.link)}"${m.link === './' ? ' data-home' : ''} aria-label="${esc(m.aria || m.label)}" data-index="${i + 1}"><span class="sm-panel-itemLabel">${esc(m.label)}</span></a></li>`).join('\n')}
+      </ul>
+      ${C.social.length ? `<div class="sm-socials"><h3 class="sm-socials-title">Social Media</h3><ul class="sm-socials-list" role="list">${C.social.map((x) => `<li class="sm-socials-item"><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" class="sm-socials-link">${esc(x.label)}</a></li>`).join('')}</ul></div>` : `<div class="sm-socials"><a class="btn btn--accent sm-cta" href="#kontakt" data-anfrage>Projekt anfragen <span class="btn__dot" aria-hidden="true">→</span></a></div>`}
+    </div>
+  </aside>
+</div>`,
+
   kontakt: [
     `      <a href="${k.email ? `mailto:${esc(k.email)}` : '#kontakt'}"><span>E-Mail</span>${val(k.email, 'E-Mail-Adresse')}</a>`,
     `      <a href="${k.telefon ? `tel:${esc(k.telefon.replace(/[^+\d]/g, ''))}` : '#kontakt'}"><span>Telefon</span>${val(k.telefon, 'Telefonnummer')}</a>`,

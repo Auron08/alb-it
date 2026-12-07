@@ -8,6 +8,7 @@ import { initJellyNav } from './jelly.js';
 import { initGift } from './gift.js';
 import { initPixelCard } from './pixelcard.js';
 import { initFoldText } from './foldtext.js';
+import { initStaggeredMenu } from './menu.js';
 import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -49,6 +50,9 @@ document.querySelectorAll('[data-home]').forEach((a) => {
 
 initAnfrage({ lenis });
 
+// Menü oben rechts
+initStaggeredMenu({ position: 'right', menuButtonColor: '#ffffff', openMenuButtonColor: '#ffffff', changeMenuColorOnOpen: true, lenis });
+
 // „Eine Website. Jeder Bildschirm.“: Buchstaben klappen beim Scrollen auf
 const devTitle = document.getElementById('devices-title');
 if (devTitle) initFoldText(devTitle, {
@@ -73,7 +77,7 @@ ScrollTrigger.create({
   start: 0, end: 'max',
   onUpdate: (self) => {
     const y = self.scroll();
-    nav.classList.toggle('is-hidden', y > 300 && y > lastY && !document.querySelector('.wizard[open]'));
+    nav.classList.toggle('is-hidden', y > 300 && y > lastY && !document.querySelector('.wizard[open]') && !document.documentElement.classList.contains('menu-open'));
     lastY = y;
   },
 });

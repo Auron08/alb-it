@@ -10,6 +10,19 @@
 // eigeneDomain: true, sobald die Strato-Domain verbunden ist
 export const hosting = { anbieter: 'github', eigeneDomain: false };
 
+// ───────── Menü oben rechts (StaggeredMenu) ─────────
+export const menue = [
+  { label: 'Start', link: './', aria: 'Zur Startseite' },
+  { label: 'Beispiele', link: '#arbeiten', aria: 'Zu den Beispielen' },
+  { label: 'Leistungen', link: '#leistungen', aria: 'Zu den Leistungen' },
+  { label: 'Preise', link: '#pakete', aria: 'Zu den Preisen' },
+  { label: 'Über mich', link: '#ueber', aria: 'Über mich' },
+  { label: 'Kontakt', link: '#kontakt', aria: 'Zum Kontakt' },
+];
+// Social-Media-Links im Menü. Leer = Bereich wird ausgeblendet.
+// Beispiel: { label: 'Instagram', link: 'https://instagram.com/…' }
+export const social = [];
+
 export const kontakt = {
   firma: 'alb-it',
   inhaber: '',            // z. B. 'Max Mustermann'
