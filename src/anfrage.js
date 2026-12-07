@@ -1,10 +1,15 @@
-// Projektanfrage: Klick-Fragen aus src/content.js (fragen), danach Kontaktdaten.
+// Projektanfrage: Klick-Fragen aus src/content.js (fragen = neue Website, formulare = SEO, Video, Roomtour), danach Kontaktdaten.
 // Versand über Web3Forms (kostenlos). Zugangsschlüssel in src/content.js unter formular.web3formsKey.
 // Fragen ändern: in src/content.js unter `fragen`.
 
-import { fragen, formular } from './content.js';
+import { fragen, formulare, formular } from './content.js';
 
-const QUESTIONS = fragen.map((f) => ({ id: f.id, title: f.titel, hint: f.hinweis, multi: !!f.mehrfach, options: f.antworten }));
+const toQ = (flow, f) => ({
+  flow, key: `${flow}.${f.id}`, id: f.id, title: f.titel, hint: f.hinweis, multi: !!f.mehrfach,
+  options: f.antworten.map((a) => (typeof a === 'string' ? { label: a } : a)),
+});
+const FLOWS = { website: { titel: 'Neue Website', fragen }, ...formulare };
+const flowQuestions = (flow) => FLOWS[flow].fragen.map((f) => toQ(flow, f));
 const WAYS = ['Anruf', 'WhatsApp', 'E-Mail'];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -21,13 +26,26 @@ export function initAnfrage({ lenis } = {}) {
   let step = 0;
   let opener = null;
   let aktion = null;   // z. B. 'Weihnachts-Empfehlung 10 %', wenn über das Geschenk geöffnet
-  const steps = () => [...QUESTIONS, { id: 'kontakt' }];
+  let flow = 'website';
+  const flowEl = dialog.querySelector('.wizard__flow');
+  // Fragen des gewählten Formulars; „weiter: 'website'“ hängt die Website-Fragen an
+  const questions = () => {
+    const list = flowQuestions(flow);
+    const extra = new Set();
+    list.forEach((q) => q.options.forEach((o) => { if (o.weiter && o.weiter !== flow && answers[q.key] === o.label) extra.add(o.weiter); }));
+    extra.forEach((f) => list.push(...flowQuestions(f)));
+    return list;
+  };
+  const steps = () => [...questions(), { id: 'kontakt' }];
 
-  function open(paket, promo) {
+  function open(paket, promo, formularId) {
     answers = {};
     aktion = promo || null;
+    flow = FLOWS[formularId] ? formularId : 'website';
     step = 0;
-    if (paket) { answers.paket = paket; step = 1; }
+    if (paket && flow === 'website') { answers['website.paket'] = paket; step = 1; }
+    flowEl.hidden = flow === 'website';
+    flowEl.textContent = FLOWS[flow].titel;
     opener = document.activeElement;
     lenis?.stop();
     dialog.showModal();
@@ -41,14 +59,17 @@ export function initAnfrage({ lenis } = {}) {
   backBtn.addEventListener('click', () => { if (step > 0) { step--; render(); } });
 
   document.querySelectorAll('[data-anfrage]').forEach((el) => {
-    el.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('aktion')?.close?.(); open(el.dataset.anfrage || null, el.dataset.aktion || null); });
+    el.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('aktion')?.close?.(); open(el.dataset.anfrage || null, el.dataset.aktion || null, el.dataset.formular || null); });
   });
 
   function render() {
     const all = steps();
     const current = all[step];
     bar.style.width = `${((step + 1) / all.length) * 100}%`;
-    counter.textContent = current.id === 'kontakt' ? 'Fast geschafft' : `Frage ${step + 1} von ${QUESTIONS.length}`;
+    counter.textContent = current.id === 'kontakt' ? 'Fast geschafft' : `Frage ${step + 1} von ${all.length - 1}`;
+    const shown = current.flow || flow;
+    flowEl.textContent = FLOWS[shown].titel;
+    flowEl.hidden = shown === 'website' && flow === 'website';
     backBtn.hidden = step === 0;
     current.id === 'kontakt' ? renderContact() : renderQuestion(current);
     body.querySelector('h2')?.focus();
@@ -58,23 +79,23 @@ export function initAnfrage({ lenis } = {}) {
     body.innerHTML = `<h2 id="wizard-title" tabindex="-1">${q.title}</h2>${q.hint ? `<p class="wizard__hint">${q.hint}</p>` : ''}${q.multi ? '<p class="wizard__hint">Mehrere Antworten möglich.</p>' : ''}<div class="choices" role="group" aria-label="${esc(q.title)}"></div>${q.multi ? '<button type="button" class="btn btn--accent wizard__next">Weiter <span class="btn__dot" aria-hidden="true">→</span></button>' : ''}`;
     const wrap = body.querySelector('.choices');
     const next = body.querySelector('.wizard__next');
-    const sync = () => { if (next) next.disabled = !(answers[q.id] || []).length; };
-    q.options.forEach((label) => {
+    const sync = () => { if (next) next.disabled = !(answers[q.key] || []).length; };
+    q.options.forEach(({ label }) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'choice' + (q.multi ? ' choice--multi' : '');
       b.textContent = label;
-      const on = q.multi ? (answers[q.id] || []).includes(label) : answers[q.id] === label;
+      const on = q.multi ? (answers[q.key] || []).includes(label) : answers[q.key] === label;
       b.setAttribute('aria-pressed', String(on));
       b.addEventListener('click', () => {
         if (q.multi) {
-          const set = new Set(answers[q.id] || []);
+          const set = new Set(answers[q.key] || []);
           set.has(label) ? set.delete(label) : set.add(label);
-          answers[q.id] = [...set];
+          answers[q.key] = [...set];
           b.setAttribute('aria-pressed', String(set.has(label)));
           sync();
         } else {
-          answers[q.id] = label;
+          answers[q.key] = label;
           wrap.querySelectorAll('.choice').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
           setTimeout(() => { step++; render(); }, 220);
         }
@@ -135,7 +156,7 @@ export function initAnfrage({ lenis } = {}) {
       if (fd.get('bot-field')) { renderThanks(wayText); return; } // Spam-Bot: still „erfolgreich“
       const data = {
         access_key: formular.web3formsKey,
-        subject: `${aktion ? `[${aktion}] ` : ''}Neue Projektanfrage: ${answers.paket || 'alb-it'}`,
+        subject: `${aktion ? `[${aktion}] ` : ''}Neue Anfrage: ${[...new Set(questions().map((q) => FLOWS[q.flow].titel))].join(' + ')}${answers['website.paket'] ? ` (${answers['website.paket']})` : ''}`,
         from_name: 'alb-it Website',
         Name: fd.get('name') || '',
         Betrieb: fd.get('firma') || '',
@@ -145,8 +166,9 @@ export function initAnfrage({ lenis } = {}) {
         Einwilligung: 'ja',
       };
       if (aktion) { data.Aktion = aktion; data['Empfohlene Person'] = fd.get('empfehlung') || ''; }
+      data.Formular = [...new Set(questions().map((q) => FLOWS[q.flow].titel))].join(' + ');
       if (fd.get('email')) data.replyto = fd.get('email');
-      fragen.forEach((f) => { const v = answers[f.id]; data[f.titel] = Array.isArray(v) ? v.join(', ') : (v || ''); });
+      questions().forEach((q) => { const v = answers[q.key]; data[`${FLOWS[q.flow].titel} · ${q.title}`] = Array.isArray(v) ? v.join(', ') : (v || ''); });
 
       try {
         if (!formular.web3formsKey) throw new Error('kein Schlüssel');

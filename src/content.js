@@ -112,12 +112,14 @@ export const betreuung = {
 export const zusaetze = [
   {
     titel: 'SEO, AEO & GEO',
+    formular: 'seo',
     preis: 'ab 99 € monatlich',
     text: 'Damit Kunden Sie bei Google finden und KI-Suchen wie ChatGPT Ihren Betrieb nennen. Der genaue Preis richtet sich nach Ihrer Website.',
     punkte: ['Google-Unternehmensprofil', 'Lokale Suchbegriffe & Texte', 'Strukturierte Daten für KI-Suchen'],
   },
   {
     titel: 'Ihre Website als Video',
+    formular: 'video',
     preis: 'ab 25 € monatlich',
     zusatzPreis: 'zzgl. einmaliger Einrichtung nach Umfang',
     text: 'Ihre Website als laufendes Video für den Fernseher im Büro, im Schaufenster oder im Wartebereich.',
@@ -125,6 +127,7 @@ export const zusaetze = [
   },
   {
     titel: 'Roomtour-Video',
+    formular: 'roomtour',
     preis: 'ab 49 € monatlich',
     text: 'Aus Ihren Fotos wird ein Video wie ein Rundgang durch die Räume. Ideal für Ferienwohnungen, Airbnb-Unterkünfte und Immobilien.',
     punkte: ['Aus Ihren vorhandenen Fotos', 'Wirkt wie ein Durchflug durch die Räume'],
@@ -200,4 +203,42 @@ export const aktion = {
   kennwort: 'Weihnachts-Empfehlung 10 %',
   gueltig: '',      // z. B. 'Gültig für Anfragen bis 31.01.2027'
   bedingungen: '',  // z. B. 'Gilt auf den Preis der Website-Erstellung, nicht auf Hosting & Betreuung.'
+};
+
+// ───────── Weitere Anfrage-Formulare (Klick-Fragen) ─────────
+// Jede Antwort kann ein Text sein oder { label: '…', weiter: 'website' }.
+// weiter: 'website' = danach folgen zusätzlich die Fragen für eine neue Website (oben unter `fragen`),
+// und beide Antworten kommen zusammen in einer E-Mail an.
+const zeitraum = ['So bald wie möglich', 'In den nächsten 2–4 Wochen', 'In 1–2 Monaten', 'Kein fester Termin'];
+export const formulare = {
+  seo: {
+    titel: 'SEO, AEO & GEO',
+    fragen: [
+      { id: 'ziel', titel: 'Was ist Ihnen am wichtigsten?', mehrfach: true, antworten: ['Bei Google gefunden werden', 'Mehr Anfragen über die Website', 'In KI-Antworten wie ChatGPT genannt werden', 'Vor der Konkurrenz stehen', 'Besseres Google-Unternehmensprofil'] },
+      { id: 'region', titel: 'Wo sollen neue Kunden Sie finden?', antworten: ['In Düsseldorf', 'Düsseldorf und Umgebung', 'In ganz NRW', 'Deutschlandweit'] },
+      { id: 'branche', titel: 'In welchem Bereich ist Ihr Betrieb?', antworten: ['Immobilien', 'Restaurant', 'Bar oder Café', 'Handwerk', 'Dienstleistung & Praxis', 'Etwas anderes'] },
+      { id: 'website', titel: 'Haben Sie schon eine Website?', antworten: ['Ja, von alb-it', 'Ja, von jemand anderem', { label: 'Nein, bitte inklusive neuer Website', weiter: 'website' }] },
+      { id: 'profil', titel: 'Haben Sie ein Google-Unternehmensprofil?', hinweis: 'Das ist der Eintrag mit Karte, Öffnungszeiten und Bewertungen bei Google.', antworten: ['Ja', 'Nein', 'Weiß ich nicht'] },
+      { id: 'start', titel: 'Wann möchten Sie starten?', antworten: ['So bald wie möglich', 'In den nächsten 1–2 Monaten', 'Später, ich informiere mich erst'] },
+    ],
+  },
+  video: {
+    titel: 'Website als Video',
+    fragen: [
+      { id: 'website', titel: 'Haben Sie bereits eine Website?', antworten: ['Ja, die soll als Video laufen', { label: 'Nein, bitte inklusive neuer Website', weiter: 'website' }] },
+      { id: 'ort', titel: 'Wo soll das Video laufen?', mehrfach: true, antworten: ['Fernseher im Büro', 'Schaufenster', 'Wartebereich', 'Messe oder Veranstaltung', 'Etwas anderes'] },
+      { id: 'aktualisierung', titel: 'Soll das Video bei Änderungen aktualisiert werden?', antworten: ['Ja, regelmäßig', 'Nur bei Bedarf', 'Weiß ich noch nicht'] },
+      { id: 'termin', titel: 'Bis wann brauchen Sie das Video?', antworten: zeitraum },
+    ],
+  },
+  roomtour: {
+    titel: 'Roomtour-Video',
+    fragen: [
+      { id: 'objekt', titel: 'Was soll im Video zu sehen sein?', antworten: ['Ferienwohnung oder Airbnb', 'Immobilie zum Verkauf oder zur Miete', 'Hotel oder Pension', 'Büro oder Praxis', 'Etwas anderes'] },
+      { id: 'raeume', titel: 'Wie viele Räume ungefähr?', antworten: ['1–2', '3–4', '5–7', 'Mehr als 7'] },
+      { id: 'fotos', titel: 'Haben Sie schon Fotos der Räume?', hinweis: 'Aus Ihren Fotos entsteht das Video, wie ein Rundgang durch die Räume.', antworten: ['Ja, gute Fotos sind da', 'Ja, aber eher Handyfotos', 'Nein, noch keine'] },
+      { id: 'kanal', titel: 'Wo soll das Video gezeigt werden?', mehrfach: true, antworten: ['Airbnb oder Booking', 'Eigene Website', 'Instagram oder Social Media', 'Immobilienportale'] },
+      { id: 'termin', titel: 'Bis wann brauchen Sie das Video?', antworten: zeitraum },
+    ],
+  },
 };

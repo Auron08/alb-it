@@ -98,7 +98,7 @@ ${C.zusaetze.map((z) => `    <article class="extra">
       <div class="extra__head"><span class="extra__tag extra__tag--muted">Zusatzleistung</span><h3>${esc(z.titel)}</h3><p class="extra__price">${val(z.preis, 'Preis folgt')}</p>${z.zusatzPreis ? `<p class="extra__sub">${esc(z.zusatzPreis)}</p>` : ''}</div>
       <p class="extra__text">${esc(z.text)}</p>
       <ul>${z.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <a class="btn btn--ghost" href="#kontakt" data-anfrage>Anfragen</a>
+      <a class="btn btn--ghost" href="#kontakt" data-anfrage${z.formular ? ` data-formular="${z.formular}"` : ''}>Anfragen</a>
     </article>`).join('\n')}
   </div>
   <p class="pricing__note">Die Preise oben sind Startpreise für die Erstellung der Website. Das Paket für Hosting &amp; Betreuung kommt bei jeder Website monatlich hinzu.</p>`,

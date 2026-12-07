@@ -852,3 +852,6 @@ em { font-style: normal; }  /* Überschriften: eine Schrift, kein Mix */
 @media (max-width: 1024px) { .staggered-menu-panel, .sm-prelayers { width: 100%; left: 0; right: 0; } }
 @media (max-width: 520px) { .sm-toggle { height: 42px; padding: 0 13px; font-size: 14px; } .nav__right { gap: 8px; } .sm-toggle-textWrap { display: none; } }
 .menu-open .gift { opacity: 0 !important; pointer-events: none; }
+
+.wizard__top { gap: 10px; }
+.wizard__flow { margin-right: auto; margin-left: 10px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 560; color: #f0c9d4; background: rgba(143,24,56,.18); border: 1px solid rgba(179,35,77,.4); white-space: nowrap; }
