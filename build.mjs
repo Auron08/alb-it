@@ -1,0 +1,143 @@
+// Baut die fertige Seite nach dist/.
+// Inhalte kommen aus src/content.js, Konzepte aus /konzepte, das Gerüst aus src/index.template.html.
+import { build } from 'esbuild';
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'fs';
+import * as C from './src/content.js';
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const todo = (label) => `<mark class="todo">[${label}]</mark>`;
+const val = (v, label) => (v ? esc(v) : todo(label));
+const k = C.kontakt;
+
+// ───── kleine Bilder für die Leistungs-Kacheln ─────
+const bilder = {
+  web: '<div class="tile__visual vis-web" aria-hidden="true"><span></span><span></span><span></span><span></span></div>',
+  seo: '<div class="tile__visual vis-seo" aria-hidden="true"><div class="q">Restaurant Altstadt Düsseldorf</div><div class="r r1"></div><div class="r r2"></div><div class="r r3"></div></div>',
+  aeo: '<div class="tile__visual vis-aeo" aria-hidden="true"><div class="bubble you">Wo bekomme ich gute Pasta in der Altstadt?</div><div class="bubble ai"><span class="spark">✦</span> Eine Empfehlung ist die <b>Trattoria Fiume</b> …</div></div>',
+  host: '<div class="tile__visual vis-host" aria-hidden="true"><div class="url"><span class="lock"></span>ihre-firma.de</div><div class="ok"><span class="pulse"></span>online · aktuell</div></div>',
+  care: '<div class="tile__visual vis-care" aria-hidden="true"><div><i>✓</i>Sicherheits-Update</div><div><i>✓</i>Öffnungszeiten geändert</div><div><i>✓</i>Neue Preise eingetragen</div></div>',
+  brand: '<div class="tile__visual vis-brand" aria-hidden="true"><span style="--c:#8F1838"></span><span style="--c:#D8D8D8"></span><span style="--c:#1c1c1e"></span><b>Aa</b></div>',
+  map: '<div class="tile__visual vis-map" aria-hidden="true"><div class="map"><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i><i class="river"></i><span class="pin"></span></div><div class="addr">Ihr Betrieb · Route planen</div></div>',
+};
+
+const html = {
+  konzepte: C.konzepte.map((c) => `    <article class="case">
+      <div class="case__frame">${readFileSync(`konzepte/${c.datei}`, 'utf8')}</div>
+      <div class="case__meta"><span>${esc(c.branche)}</span><span>${esc(c.inhalt)}</span></div>
+    </article>`).join('\n'),
+
+  leistungen: C.leistungen.map((l) => `    <article class="tile${l.breit ? ' tile--wide' : ''}${l.halb ? ' tile--half' : ''}">
+      ${bilder[l.bild] || ''}
+      <h3>${esc(l.titel)}</h3>
+      <p>${esc(l.text)}</p>
+    </article>`).join('\n'),
+
+  ablauf: C.ablauf.map((a, i) => `    <li class="step"><span class="step__no">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(a.titel)}</h3><p>${esc(a.text)}</p></div></li>`).join('\n'),
+
+  pakete: C.pakete.map((p) => {
+    const m = p.preis.match(/^ab\s+(.*)$/);
+    const preis = m ? `<p class="plan__price"><small>ab</small> ${esc(m[1])}</p>` : `<p class="plan__price plan__price--text">${esc(p.preis)}</p>`;
+    return `    <article class="plan${p.empfehlung ? ' plan--hi' : ''}">
+      ${p.empfehlung ? '<span class="plan__badge">Empfehlung</span>' : ''}
+      <h3>${esc(p.name).replace('Unternehmens', 'Unternehmens&shy;')}</h3>
+      ${preis}
+      <p class="plan__desc">${esc(p.text)}</p>
+      <ul>${p.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <a class="btn ${p.empfehlung ? 'btn--accent' : 'btn--ghost'}" href="#kontakt" data-anfrage="${esc(p.name)}">Anfragen${p.empfehlung ? ' <span class="btn__dot" aria-hidden="true">→</span>' : ''}</a>
+    </article>`;
+  }).join('\n'),
+
+  extras: `  <div class="extras">
+    <article class="extra extra--care">
+      <div class="extra__head"><span class="extra__tag">Bei jeder Website dabei</span><h3>${esc(C.betreuung.titel)}</h3><p class="extra__price">${esc(C.betreuung.preis)}</p></div>
+      <p class="extra__text">${esc(C.betreuung.text)}</p>
+      <ul>${C.betreuung.enthalten.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="extra__note">${esc(C.betreuung.nichtEnthalten)}</p>
+    </article>
+    <article class="extra">
+      <div class="extra__head"><span class="extra__tag extra__tag--muted">Zusatzleistung</span><h3>${esc(C.zusatz.titel)}</h3><p class="extra__price">${val(C.zusatz.preis, 'Preis folgt, z. B. ab … €')}</p></div>
+      <p class="extra__text">${esc(C.zusatz.text)}</p>
+      <ul>${C.zusatz.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <a class="btn btn--ghost" href="#kontakt" data-anfrage>Anfragen</a>
+    </article>
+  </div>
+  <p class="pricing__note">Die Preise oben sind Startpreise für die Erstellung der Website. Das Paket für Hosting &amp; Betreuung kommt bei jeder Website monatlich hinzu.</p>`,
+
+  faq: C.faq.map((f) => `    <details><summary>${esc(f.frage)}</summary><p>${esc(f.antwort)}</p></details>`).join('\n'),
+
+  kontakt: [
+    `      <a href="${k.email ? `mailto:${esc(k.email)}` : '#kontakt'}"><span>E-Mail</span>${val(k.email, 'E-Mail-Adresse')}</a>`,
+    `      <a href="${k.telefon ? `tel:${esc(k.telefon.replace(/[^+\d]/g, ''))}` : '#kontakt'}"><span>Telefon</span>${val(k.telefon, 'Telefonnummer')}</a>`,
+    k.whatsapp ? `      <a href="https://wa.me/${esc(k.whatsapp.replace(/\D/g, '').replace(/^0/, '49'))}"><span>WhatsApp</span>${esc(k.whatsapp)}</a>` : '',
+  ].filter(Boolean).join('\n'),
+
+};
+
+let index = readFileSync('src/index.template.html', 'utf8');
+for (const [key, value] of Object.entries(html)) index = index.replace(`<!--@${key}-->`, value);
+index = index.replace('{{inhaber}}', val(k.inhaber, 'Ihr Vorname Nachname'));
+
+// ───── Impressum & Datenschutz ─────
+const page = (title, body) => `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} – alb-it</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><a class="nav__logo" href="index.html" aria-label="alb-it Startseite"><img src="logo.svg" alt="alb-it" width="64" height="50"></a><span></span><a class="btn btn--ghost nav__cta" href="index.html">Zur Startseite</a></header>
+<main class="legal">
+${body}
+</main>
+<footer class="footer"><div class="footer__bottom"><span>© ${new Date().getFullYear()} alb-it</span><nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div><div class="footer__word" aria-hidden="true">alb-it</div></footer>
+</body>
+</html>
+`;
+const anschrift = `${val(k.strasse, 'Straße Hausnummer')}<br>${val(k.plz, 'PLZ')} ${esc(k.ort)}`;
+const impressum = page('Impressum', `<h1>Impressum</h1>
+<p class="note">Vorlage: Gelb markierte Angaben in src/content.js ergänzen und das Impressum vor der Veröffentlichung rechtlich prüfen lassen.</p>
+<h2>Angaben gemäß § 5 DDG</h2>
+<p>${esc(k.firma)}<br>Inhaber: ${val(k.inhaber, 'Vorname Nachname')}<br>${anschrift}</p>
+<h2>Kontakt</h2>
+<p>Telefon: ${val(k.telefon, 'Telefonnummer')}<br>E-Mail: ${val(k.email, 'E-Mail-Adresse')}</p>
+<h2>Umsatzsteuer</h2>
+<p>${val(k.ustId, 'USt-IdNr. gemäß § 27a UStG oder Hinweis auf die Kleinunternehmerregelung nach § 19 UStG')}</p>
+<h2>Verantwortlich für den Inhalt</h2>
+<p>${val(k.inhaber, 'Vorname Nachname')}, Anschrift wie oben</p>
+<h2>Verbraucherstreitbeilegung</h2>
+<p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<h2>Konzeptdesigns</h2>
+<p>Die auf der Startseite gezeigten Marken sind frei erfunden. Ähnlichkeiten mit tatsächlich existierenden Betrieben sind nicht beabsichtigt.</p>`);
+const datenschutz = page('Datenschutz', `<h1>Datenschutz&shy;erklärung</h1>
+<p class="note">Vorlage: Gelb markierte Angaben in src/content.js ergänzen und die Erklärung vor der Veröffentlichung rechtlich prüfen lassen.</p>
+<h2>1. Verantwortlicher</h2>
+<p>${esc(k.firma)}, ${val(k.inhaber, 'Vorname Nachname')}<br>${anschrift}<br>E-Mail: ${val(k.email, 'E-Mail-Adresse')}</p>
+<h2>2. Hosting</h2>
+<p>Diese Website wird über Cloudflare Pages bereitgestellt (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet Cloudflare technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser), um die Website auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Übermittlung in die USA erfolgt auf Grundlage ${todo('EU-U.S. Data Privacy Framework bzw. Standardvertragsklauseln, aktuellen Stand bei Cloudflare prüfen; ggf. Auftragsverarbeitungsvertrag abschließen')}.</p>
+<p>Die Domain ist bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin registriert.</p>
+<h2>3. Projektanfrage</h2>
+<p>Wenn Sie über den Anfrage-Assistenten Kontakt aufnehmen, werden Ihre Antworten sowie Name, optional Betrieb und Telefonnummer oder E-Mail-Adresse über den Dienst Web3Forms ${todo('Anbieter und Sitz von Web3Forms prüfen und ergänzen')} an mich per E-Mail übermittelt, damit ich Ihre Anfrage bearbeiten kann. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Die Daten werden gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+<h2>4. Kontakt per E-Mail, Telefon oder WhatsApp</h2>
+<p>Wenn Sie mich direkt kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO).${k.whatsapp ? ' ' + todo('Hinweis zu WhatsApp (WhatsApp Ireland Ltd.) ergänzen') : ''}</p>
+<h2>5. Keine Cookies, kein Tracking</h2>
+<p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden direkt von diesem Server geladen, es besteht keine Verbindung zu Google Fonts oder anderen Drittanbietern.</p>
+<h2>6. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+<p>Stand: ${new Date().toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</p>`);
+
+// ───── Ausgabe ─────
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist');
+await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, splitting: true, format: 'esm', outdir: 'dist', target: 'es2020', entryNames: '[name]', chunkNames: 'chunks/[name]-[hash]' });
+await build({ entryPoints: ['src/style.css'], bundle: true, minify: true, outfile: 'dist/style.css', external: ['fonts/*'] });
+cpSync('public', 'dist', { recursive: true });
+writeFileSync('dist/index.html', index);
+writeFileSync('dist/impressum.html', impressum);
+writeFileSync('dist/datenschutz.html', datenschutz);
+const left = (index.match(/<!--@/g) || []).length;
+console.log(left ? `Achtung: ${left} Platzhalter nicht ersetzt` : 'fertig: dist/');
