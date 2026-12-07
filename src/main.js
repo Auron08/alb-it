@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initAnfrage } from './anfrage.js';
+import { initShinyText } from './shiny.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
@@ -48,6 +49,13 @@ links.forEach((a) => {
   const sec = document.querySelector(a.getAttribute('href'));
   if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
 });
+
+// ───── Hero: Glanz über der Überschrift ─────
+document.querySelectorAll('.hero__title .shine').forEach((el) => initShinyText(el, {
+  color: '#ffffff', shineColor: '#8f1838', speed: 3.4, shineWidth: 18, softness: 0, trigger: 'loop',
+  delay: 0.4, angle: 116, bands: 1, glow: 0, direction: 'right', easing: 'smooth', yoyo: false,
+  followPointer: true, pauseOnHover: false, disabled: false,
+}));
 
 // ───── Hero: flüssiger Hintergrund in den Markenfarben ─────
 const liquidBox = document.querySelector('.hero__liquid');

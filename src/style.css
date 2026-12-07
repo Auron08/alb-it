@@ -93,6 +93,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hero__copy > * { max-width: 640px; }
 .hero__title { font-size: clamp(54px, 8.4vw, 132px); line-height: .9; letter-spacing: -.055em; font-weight: 660; color: #f6f6f7; max-width: none; }
 .hero__title .line { display: block; }
+.shiny-text { position: relative; display: inline-block; background-repeat: no-repeat; background-size: 100% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.shiny-text__glow { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% 100%; -webkit-background-clip: text; background-clip: text; filter: blur(.14em); pointer-events: none; user-select: none; }
+.hero__title .shiny-text em { background: none; color: inherit; padding-right: .04em; }
 .hero__title em { font-size: 1.1em; line-height: .9; }
 .hero__lead { max-width: 500px; margin-top: 30px; font-size: clamp(17px, 1.35vw, 20px); color: #a5a5ab; }
 .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
