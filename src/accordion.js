@@ -31,8 +31,9 @@ function getLightbox() {
   lightbox = {
     open(item, opener) {
       lightbox.opener = opener;
-      stage.innerHTML = item.video
-        ? `<video src="${esc(item.video)}" ${item.src ? `poster="${esc(item.src)}"` : ''} controls autoplay playsinline></video>`
+      const big = item.videoBig || item.video;
+      stage.innerHTML = big
+        ? `<video src="${esc(big)}" ${item.src ? `poster="${esc(item.src)}"` : ''} controls autoplay playsinline></video>`
         : `<img src="${esc(item.src)}" alt="${esc(item.alt || item.label || '')}">`;
       dlg.querySelector('.ag-lightbox__info b').textContent = item.label || '';
       dlg.querySelector('.ag-lightbox__info small').textContent = item.sub || '';

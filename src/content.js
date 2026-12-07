@@ -86,10 +86,11 @@ export const leistungen = [
 // video: optional, z. B. 'konzepte/restaurant.mp4' – läuft stumm, sobald man auf die Karte zielt,
 //        und öffnet sich beim Klick groß mit Ton und Steuerung (bis zum Ende ansehbar).
 //        Ohne video öffnet der Klick das Bild groß.
+// videoGross: optional, eine größere/schärfere Fassung nur für die Großansicht (sonst wird `video` genommen).
 // link:  optional, z. B. 'https://kunde.de' – zeigt in der Großansicht „Website ansehen“.
 // Dateien in den Ordner public/konzepte/ legen. Reihenfolge = Reihenfolge in der Galerie.
 export const konzepte = [
-  { bild: 'konzepte/immobilien.webp', titel: 'Immobilienmakler', untertitel: 'Konzeptdesign · Objektsuche, Bewertung, Exposés', alt: 'Konzeptdesign einer Makler-Website' },
+  { bild: 'konzepte/lumen.webp', video: 'konzepte/lumen-vorschau.mp4', videoGross: 'konzepte/lumen.mp4', titel: 'Immobilienmakler', untertitel: 'Konzeptdesign · Objektseite „Haus am Waldrand“', alt: 'Konzeptdesign einer Makler-Website: Objektseite Haus am Waldrand' },
   { bild: 'konzepte/restaurant.webp', titel: 'Restaurant', untertitel: 'Konzeptdesign · Speisekarte, Reservierung, Öffnungszeiten', alt: 'Konzeptdesign einer Restaurant-Website' },
   { bild: 'konzepte/bar.webp', titel: 'Bar', untertitel: 'Konzeptdesign · Events, Getränkekarte, Tischreservierung', alt: 'Konzeptdesign einer Bar-Website' },
   { bild: 'konzepte/cafe.webp', titel: 'Café', untertitel: 'Konzeptdesign · Frühstückskarte, Anfahrt, Instagram', alt: 'Konzeptdesign einer Café-Website' },

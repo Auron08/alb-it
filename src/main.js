@@ -151,7 +151,7 @@ if (!reduced) {
 {
   const box = document.querySelector('.work__gallery');
   if (box) {
-    initAccordionGallery(box, konzepte.map((k) => ({ src: k.bild, video: k.video, alt: k.alt || k.titel, label: k.titel, sub: k.untertitel, link: k.link })), {
+    initAccordionGallery(box, konzepte.map((k) => ({ src: k.bild, video: k.video, videoBig: k.videoGross, alt: k.alt || k.titel, label: k.titel, sub: k.untertitel, link: k.link })), {
       defaultIndex: Math.min(2, konzepte.length - 1), expandRatio: 0.52, trigger: 'hover', accentColor: '#8F1838',
       overlayColor: '#090909', textColor: '#D8D8D8', grayscale: true, showLabels: true, duration: 0.6, ease: 'power3.out',
       parallax: 0.5, tilt: 8, stagger: 0.06, height: 460, gap: 10, radius: 16, orientation: 'horizontal',
