@@ -16,7 +16,7 @@ export const menue = [
   { label: 'Beispiele', link: '#arbeiten', aria: 'Zu den Beispielen' },
   { label: 'Leistungen', link: '#leistungen', aria: 'Zu den Leistungen' },
   { label: 'Preise', link: '#pakete', aria: 'Zu den Preisen' },
-  { label: 'Über mich', link: '#ueber', aria: 'Über mich' },
+  { label: 'Über uns', link: '#ueber', aria: 'Über uns' },
   { label: 'Kontakt', link: '#kontakt', aria: 'Zum Kontakt' },
 ];
 // Social-Media-Links im Menü. Leer = Bereich wird ausgeblendet.

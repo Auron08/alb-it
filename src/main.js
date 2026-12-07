@@ -194,7 +194,7 @@ if (!reduced) {
   gsap.to('.process__bar span', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.process__list', start: 'top 60%', end: 'bottom 60%', scrub: true } });
 
   // ───── Sanftes Einblenden (sparsam) ─────
-  gsap.utils.toArray('.section-head, .devices__head, .work__head, .about__copy, .about__photo, .contact__inner').forEach((el) => {
+  gsap.utils.toArray('.section-head, .devices__head, .work__head, .about__copy, .about__quote, .contact__inner').forEach((el) => {
     gsap.from(el, { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   });
   ScrollTrigger.batch('.tile, .plan, .faq details', {
