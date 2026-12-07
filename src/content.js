@@ -30,8 +30,8 @@ export const kiHinweis = 'Einige Bilder und Videos der Konzeptdesigns wurden mit
 export const kontakt = {
   firma: 'alb-it',
   inhaber: 'Auron Muharemi',
-  strasse: '',            // z. B. 'Musterstraße 1'
-  plz: '',                // z. B. '40210'
+  strasse: 'Mindener Straße 113',
+  plz: '40227',
   ort: 'Düsseldorf',
   email: 'alb.it@outlook.de',
   telefon: '+49 172 7551959',
