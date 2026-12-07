@@ -3,6 +3,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initAnfrage } from './anfrage.js';
 import { initShinyText } from './shiny.js';
+import { initAccordionGallery } from './accordion.js';
+import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
@@ -131,36 +133,17 @@ if (!reduced) {
 
 }
 
-// ───── Konzepte: frei scrollbar (Wischen, Trackpad, Pfeile, Ziehen mit der Maus) ─────
+// ───── Konzepte: Akkordeon-Galerie (Bilder oder Videos aus src/content.js) ─────
+// Farben: Akzent Bordeaux #8F1838, Abdunklung Schwarz #090909, Schrift Silber #D8D8D8
 {
-  const track = document.querySelector('.work__track');
-  const bar = document.querySelector('.work__progress span');
-  const cases = () => [...track.querySelectorAll('.case')];
-  const go = (dir) => {
-    const x = track.scrollLeft;
-    const pad = parseFloat(getComputedStyle(track).paddingLeft);
-    const pos = cases().map((c) => c.offsetLeft - pad);
-    const target = dir > 0 ? pos.find((p) => p > x + 8) : [...pos].reverse().find((p) => p < x - 8);
-    track.scrollTo({ left: target ?? (dir > 0 ? track.scrollWidth : 0), behavior: reduced ? 'auto' : 'smooth' });
-  };
-  document.querySelectorAll('.work__nav .arrow').forEach((b) => b.addEventListener('click', () => go(+b.dataset.dir)));
-  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const p = max > 0 ? track.scrollLeft / max : 0;
-    bar.style.transform = `scaleX(${0.12 + p * 0.88})`;
-    const [prev, next] = document.querySelectorAll('.work__nav .arrow');
-    prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > max - 8;
-  };
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-  // Mit der Maus ziehen (Desktop)
-  let down = null;
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = { x: e.clientX, left: track.scrollLeft, moved: false }; track.classList.add('is-drag'); });
-  window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 3) down.moved = true; track.scrollLeft = down.left - dx; });
-  window.addEventListener('pointerup', () => { if (!down) return; down = null; track.classList.remove('is-drag'); });
-  // Mausrad nicht abfangen: senkrecht scrollt die Seite, seitlich (Trackpad/Shift) die Konzepte
+  const box = document.querySelector('.work__gallery');
+  if (box) {
+    initAccordionGallery(box, konzepte.map((k) => ({ src: k.bild, poster: k.poster, alt: k.alt || k.titel, label: k.titel, sub: k.untertitel, link: k.link })), {
+      defaultIndex: Math.min(2, konzepte.length - 1), expandRatio: 0.52, trigger: 'hover', accentColor: '#8F1838',
+      overlayColor: '#090909', textColor: '#D8D8D8', grayscale: true, showLabels: true, duration: 0.6, ease: 'power3.out',
+      parallax: 0.5, tilt: 8, stagger: 0.06, height: 460, gap: 10, radius: 16, orientation: 'horizontal',
+    });
+  }
 }
 
 // Licht folgt der Maus auf den Leistungs-Kacheln

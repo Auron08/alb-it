@@ -247,31 +247,39 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .work__head .label { grid-column: 1 / -1; margin-bottom: -10px; }
 .work__side { display: grid; gap: 28px; justify-items: start; }
 .work__side .sub { margin: 0; }
-.work__nav { display: flex; gap: 10px; }
-.arrow { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .03); color: var(--text); font-size: 20px; cursor: pointer; transition: background .3s, border-color .3s, opacity .3s, transform .3s var(--ease); }
-.arrow:hover:not(:disabled) { background: var(--bordeaux); border-color: var(--bordeaux); transform: scale(1.05); }
-.arrow:disabled { opacity: .3; cursor: default; }
-.work__track { display: flex; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 10px max(var(--pad), calc((100vw - var(--max)) / 2)) 24px; scrollbar-width: none; cursor: grab; outline: none; }
-.work__track::-webkit-scrollbar { display: none; }
-.work__track.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.work__track.is-drag .case__frame { pointer-events: none; }
-.case { flex: none; width: min(78vw, 900px); scroll-snap-align: start; min-width: 0; }
-.case__frame { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9); transition: transform .6s var(--ease); }
-.case:hover .case__frame { transform: translateY(-6px); }
-.case__meta { display: flex; justify-content: space-between; gap: 20px; margin-top: 18px; font-size: 15px; color: var(--muted); }
-.case__meta span:first-child { color: var(--text); font-weight: 560; }
-.case__meta span:first-child::after { content: "Konzeptdesign"; margin-left: 12px; font-family: var(--mono); font-size: 11px; font-weight: 400; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); vertical-align: 2px; }
-.case--end { width: min(60vw, 420px); display: grid; place-content: center; justify-items: start; gap: 24px; padding: 40px; border-radius: 22px; border: 1px dashed var(--line-2); align-self: stretch; margin-bottom: 40px; }
-.case--end p { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; font-weight: 600; line-height: 1.05; }
-.work__progress { max-width: var(--max); margin: 10px auto 0; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; width: calc(100% - 2 * var(--pad)); }
-.work__progress span { display: block; height: 100%; background: var(--silver); transform-origin: left; transform: scaleX(.12); transition: transform .2s linear; }
+.work__hint { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.work__gallery { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); box-sizing: border-box; }
+.work__fallback { display: flex; gap: 16px; overflow-x: auto; padding: 0 var(--pad); }
+.work__fallback img, .work__fallback video { flex: none; width: min(80vw, 760px); border-radius: 12px; }
+
+/* ───────── Akkordeon-Galerie ───────── */
+.accordion-gallery { --ag-accent: #ffffff; --ag-overlay: #060010; --ag-text: #ffffff; --ag-gap: 10px; --ag-radius: 16px; --ag-media-size: 320px; display: flex; flex-direction: row; gap: var(--ag-gap); width: 100%; max-width: 100%; perspective: 1400px; perspective-origin: 50% 50%; }
+.accordion-gallery--vertical { flex-direction: column; }
+.ag-panel { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--ag-radius); cursor: pointer; display: block; text-decoration: none; outline: none; transform-style: preserve-3d; transform-origin: center center; --ag-dim: .35; background: #121214; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8); will-change: flex-grow, transform; -webkit-tap-highlight-color: transparent; }
+.ag-panel:focus-visible { box-shadow: 0 0 0 2px var(--ag-accent), 0 10px 30px -18px rgba(0, 0, 0, .8); }
+.ag-panel__frame { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.ag-panel__media { --ag-gray: 1; --ag-dim: .35; position: absolute; top: 50%; left: 50%; width: var(--ag-media-size); height: 100%; filter: grayscale(var(--ag-gray)); will-change: transform, filter; }
+.accordion-gallery--vertical .ag-panel__media { width: 100%; height: var(--ag-media-size); }
+.ag-panel__media img, .ag-panel__media video { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.ag-panel__overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ag-overlay) 78%, transparent) 100%), color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, .35) * 100%), transparent); }
+.ag-panel__label { position: absolute; left: 20px; bottom: 20px; right: 20px; display: flex; align-items: center; gap: 12px; pointer-events: none; z-index: 2; }
+.ag-panel__bar { flex: 0 0 auto; width: 3px; height: 34px; border-radius: 3px; background: var(--ag-accent); opacity: 0; box-shadow: 0 0 12px color-mix(in srgb, var(--ag-accent) 60%, transparent); }
+.ag-panel__text { color: var(--ag-text); font-family: inherit; font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.4rem); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
+.ag-panel__text small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; opacity: .75; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) {
+  .accordion-gallery { flex-direction: column; perspective: none; height: auto !important; }
+  .ag-panel { min-height: 84px; transform: none !important; transition: min-height .5s var(--ease); }
+  .ag-panel--active { min-height: 300px; }
+  .accordion-gallery .ag-panel__media { width: 100%; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ag-panel, .ag-panel__media { will-change: auto; } }
+
+.work__cta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 30px; padding: 0 var(--pad); }
+.work__cta p { font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; font-weight: 560; }
+
 @media (max-width: 860px) {
   .work__head { grid-template-columns: 1fr; gap: 22px; }
   .work__head .label { margin-bottom: 0; }
-  .case { width: 86vw; }
-  .case--end { width: 72vw; }
-  .case__meta { flex-direction: column; gap: 4px; font-size: 14px; }
-  .arrow { width: 46px; height: 46px; }
 }
 
 /* ───────── Marquee ───────── */

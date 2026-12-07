@@ -81,14 +81,18 @@ export const leistungen = [
   { bild: 'brand', halb: true, titel: 'Branding & digitales Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt überall einheitlich aussieht, online und auf Papier.' },
 ];
 
-// ───────── Konzeptdesigns ─────────
-// Jedes Konzept ist eine eigene Datei im Ordner /konzepte. Austauschen = Datei ersetzen
-// oder hier einen Eintrag ändern/hinzufügen. Reihenfolge = Reihenfolge auf der Seite.
+// ───────── Referenzen / Konzeptdesigns (Akkordeon-Galerie) ─────────
+// Jede Karte ist ein Bild ODER ein Video. Dateien in den Ordner public/konzepte/ legen und hier eintragen.
+//   Bild:  bild: 'konzepte/restaurant.webp'
+//   Video: bild: 'konzepte/restaurant.mp4'  (wird stumm in Schleife abgespielt; .mp4 oder .webm)
+//          optional poster: 'konzepte/restaurant.webp' (Standbild, bis das Video geladen ist)
+// Optional link: 'https://…' – Klick auf die geöffnete Karte führt dorthin (z. B. echte Kundenseite).
+// Reihenfolge = Reihenfolge in der Galerie. Einträge einfach hinzufügen, löschen oder tauschen.
 export const konzepte = [
-  { datei: 'immobilien.html', branche: 'Immobilienmakler', inhalt: 'Objektsuche, Bewertungsanfrage, Exposés' },
-  { datei: 'restaurant.html', branche: 'Restaurant', inhalt: 'Speisekarte, Reservierung, Öffnungszeiten' },
-  { datei: 'bar.html', branche: 'Bar', inhalt: 'Events, Getränkekarte, Tischreservierung' },
-  { datei: 'cafe.html', branche: 'Café', inhalt: 'Frühstückskarte, Anfahrt, Instagram' },
+  { bild: 'konzepte/immobilien.webp', titel: 'Immobilienmakler', untertitel: 'Konzeptdesign · Objektsuche, Bewertung, Exposés', alt: 'Konzeptdesign einer Makler-Website' },
+  { bild: 'konzepte/restaurant.webp', titel: 'Restaurant', untertitel: 'Konzeptdesign · Speisekarte, Reservierung, Öffnungszeiten', alt: 'Konzeptdesign einer Restaurant-Website' },
+  { bild: 'konzepte/bar.webp', titel: 'Bar', untertitel: 'Konzeptdesign · Events, Getränkekarte, Tischreservierung', alt: 'Konzeptdesign einer Bar-Website' },
+  { bild: 'konzepte/cafe.webp', titel: 'Café', untertitel: 'Konzeptdesign · Frühstückskarte, Anfahrt, Instagram', alt: 'Konzeptdesign einer Café-Website' },
 ];
 
 // ───────── Ablauf ─────────

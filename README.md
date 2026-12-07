@@ -7,15 +7,18 @@ Schriften liegen lokal in `public/fonts`. Es gibt kein Google Fonts, kein Tracki
 **Alle Texte, Preise, Pakete, Leistungen, Fragen und Kontaktdaten stehen in `src/content.js`.**
 Dort ändern, dann `npm run build`. Leere Angaben erscheinen automatisch als gelber Platzhalter.
 
-- Konzeptdesigns: jede Vorlage ist eine eigene Datei in `konzepte/`. Austauschen = Datei ersetzen,
-  neue Konzepte in `src/content.js` unter `konzepte` eintragen.
+- Konzeptdesigns (Akkordeon-Galerie): Bilder oder Videos in `public/konzepte/` legen und in `src/content.js`
+  unter `konzepte` eintragen. Endet die Datei auf `.mp4` oder `.webm`, läuft sie automatisch als Video
+  (stumm, in Schleife). Tipp für Videos: 16:10 oder 16:9, max. ca. 10 Sekunden, unter 5 MB, ohne Ton.
+  Die HTML-Dateien in `konzepte/` sind nur die Vorlagen, aus denen die jetzigen Bilder entstanden sind.
 - Anfrage-Assistent: Fragen in `src/content.js` unter `fragen` (6 Klick-Seiten, danach Kontaktdaten).
 - Impressum und Datenschutz werden beim Bauen aus den Kontaktdaten erzeugt.
 
 ## Ordner
 - `src/content.js` – alle Inhalte
 - `src/index.template.html` – Aufbau der Startseite
-- `konzepte/` – die Konzeptdesigns
+- `public/konzepte/` – Bilder/Videos fürs Karussell, `konzepte/` – HTML-Vorlagen der Entwürfe
+- `src/accordion.js` – Akkordeon-Galerie, `src/liquid.js` – flüssiger Hintergrund, `src/shiny.js` – Glanz-Text
 - `src/style.css` – Design (Farben oben unter `:root`)
 - `src/main.js` – Animationen, `src/scene.js` – 3D-Logo, `src/anfrage.js` – Anfrage-Assistent
 - `public/` – Logo und Schriften
