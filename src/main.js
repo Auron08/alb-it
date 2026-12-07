@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initAnfrage } from './anfrage.js';
 import { initShinyText } from './shiny.js';
 import { initAccordionGallery } from './accordion.js';
+import { initJellyNav } from './jelly.js';
 import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,11 +48,22 @@ ScrollTrigger.create({
     lastY = y;
   },
 });
-const links = [...document.querySelectorAll('.nav__pill a')];
-links.forEach((a) => {
-  const sec = document.querySelector(a.getAttribute('href'));
-  if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) });
+// Jelly-Navigation in Glas-Optik: aktiver Punkt folgt dem Abschnitt, in dem man gerade ist
+const jelly = initJellyNav(document.querySelector('.nav__pill'), {
+  size: 'md', gap: 7, radius: 18, swell: 0.2, barge: 6, shrink: 0.05, jelly: 1, bounce: 0.25, stagger: 20, stiffness: 480,
 });
+if (jelly) {
+  const sections = jelly.chips.map((a) => document.querySelector(a.getAttribute('href')));
+  const pick = () => {
+    const mid = window.innerHeight * 0.45;
+    let idx = -1;
+    sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= mid) idx = i; }); // letzter erreichter Abschnitt
+    jelly.select(idx);
+  };
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: pick });
+  jelly.chips.forEach((a, i) => a.addEventListener('click', () => jelly.select(i)));
+  pick();
+}
 
 // ───── Hero: Glanz über der Überschrift ─────
 document.querySelectorAll('.hero__title .shine').forEach((el) => initShinyText(el, {

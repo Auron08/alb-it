@@ -72,9 +72,27 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px var(--pad); transition: transform .5s var(--ease); }
 .nav.is-hidden { transform: translateY(-110%); }
 .nav__logo img { height: 40px; width: auto; }
-.nav__pill { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(22, 22, 24, .62); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
-.nav__pill a { padding: 9px 16px; border-radius: 999px; font-size: 14.5px; text-decoration: none; color: #c9c9cd; transition: background .25s, color .25s; }
-.nav__pill a:hover, .nav__pill a.is-active { background: rgba(255, 255, 255, .08); color: #fff; }
+/* Jelly-Navigation in Glas-Optik */
+.jelly-radio { --jr-gap: 8px; --jr-radius: 18px; --jr-h: 36px; --jr-font: 13px; --jr-px: 16px; --jr-pad-x: 16px; --jr-pad-y: 6px; --jr-ease-out: cubic-bezier(.23, 1, .32, 1); display: inline-flex; align-items: center; gap: var(--jr-gap); padding: var(--jr-pad-y) var(--jr-pad-x); user-select: none; -webkit-user-select: none; }
+.jelly-radio__chip { position: relative; display: inline-block; text-decoration: none; color: inherit; outline: none; transform-origin: 50% 50%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.jelly-radio__skin { position: relative; display: inline-flex; align-items: center; justify-content: center; height: var(--jr-h); padding: 0 var(--jr-px); border-radius: var(--jr-radius); overflow: hidden; font-size: calc(var(--jr-font) + 1px); font-weight: 500; line-height: 1; white-space: nowrap; color: #e4e4e7;
+  /* Glas */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025));
+  border: 1px solid rgba(255, 255, 255, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 8px 24px -12px rgba(0, 0, 0, .7);
+  backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  transition: transform 160ms var(--jr-ease-out), background 300ms ease, border-color 300ms ease, color 200ms ease, box-shadow 300ms ease; }
+.jelly-radio__skin::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 45%); opacity: .35; pointer-events: none; transition: opacity 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .jelly-radio__chip[data-on='false']:hover .jelly-radio__skin { color: #fff; border-color: rgba(255, 255, 255, .16); } .jelly-radio__chip[data-on='false']:hover .jelly-radio__skin::before { opacity: .6; } }
+.jelly-radio__chip:active .jelly-radio__skin { transform: scale(.97); }
+.jelly-radio__chip:focus-visible .jelly-radio__skin { outline: 2px solid var(--silver); outline-offset: 2px; }
+/* aktiv: helleres Glas mit Bordeaux-Schimmer */
+.jelly-radio__chip[data-on='true'] .jelly-radio__skin { color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06)), radial-gradient(120% 140% at 50% 120%, rgba(143, 24, 56, .55), rgba(143, 24, 56, 0) 70%);
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .2), 0 10px 30px -10px rgba(143, 24, 56, .65); }
+.jelly-radio__chip[data-on='true'] .jelly-radio__skin::before { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .jelly-radio__chip:active .jelly-radio__skin { transform: none; } }
 .nav__cta { justify-self: end; --h: 46px; font-size: 14.5px; }
 .nav__cta .btn__dot { width: 34px; height: 34px; }
 @media (max-width: 860px) { .nav { grid-template-columns: 1fr auto; } .nav__pill { display: none; } .nav__logo img { height: 34px; } }
