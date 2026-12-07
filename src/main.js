@@ -173,6 +173,38 @@ document.querySelectorAll('.device__screen').forEach((scr) => {
   fit();
 });
 
+// ───── Fakten-Kacheln: Balken füllen sich beim Hineinscrollen, Handy/Desktop-Umschalter ─────
+{
+  const speed = document.querySelector('.speed');
+  const flow = document.querySelector('.flow');
+  if (speed) speed.style.setProperty('--score', `${speed.dataset.score}%`);
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add('is-in');
+    if (e.target === speed) {
+      const num = speed.querySelector('.speed__num'), to = +speed.dataset.score;
+      if (reduced) { num.textContent = to; return; }
+      const t0 = performance.now();
+      const run = (now) => { const p = Math.min(1, (now - t0) / 1600); num.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(run); };
+      requestAnimationFrame(run);
+    }
+  }), { threshold: 0.5 });
+  [speed, flow].forEach((el) => el && io.observe(el));
+
+  const mob = document.querySelector('.mob');
+  mob?.querySelectorAll('.mob__toggle button').forEach((b, i, all) => {
+    b.addEventListener('click', () => {
+      mob.dataset.view = b.dataset.v;
+      all.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); const n = all[(i + 1) % 2]; n.click(); n.focus();
+    });
+  });
+}
+
 // Licht folgt der Maus auf den Leistungs-Kacheln
 document.querySelectorAll('.tile').forEach((t) => {
   t.addEventListener('pointermove', (e) => {

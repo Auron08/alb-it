@@ -44,6 +44,45 @@ const html = {
     </article>`;
   }).join('\n'),
 
+  fakten: (() => {
+    const f = C.fakten;
+    return `  <div class="facts">
+    <article class="fact">
+      <div class="fact__copy"><p class="fact__label">${esc(f.speed.label)}</p><h3>${esc(f.speed.titel)}</h3><p class="fact__text">${esc(f.speed.text)}</p></div>
+      <div class="fact__ui speed" data-score="${Number(f.speed.punkte) || 0}">
+        <div class="speed__top"><span class="speed__name">PageSpeed<small>Performance</small></span><span class="speed__val"><b class="speed__num">0</b> / 100</span></div>
+        <div class="speed__track"><span class="speed__bar"></span></div>
+        <div class="speed__status"><span class="dot"></span>${esc(f.speed.status)}</div>
+      </div>
+      <p class="fact__src">${esc(f.speed.quelle)}</p>
+    </article>
+    <article class="fact">
+      <div class="fact__copy"><p class="fact__label">${esc(f.mobil.label)}</p><h3>${esc(f.mobil.titel)}</h3><p class="fact__text">${esc(f.mobil.text)}</p></div>
+      <div class="fact__ui mob" data-view="phone">
+        <div class="mob__toggle" role="radiogroup" aria-label="Vorschau wählen">
+          <button type="button" role="radio" aria-checked="true" data-v="phone">Handy</button>
+          <button type="button" role="radio" aria-checked="false" data-v="desktop">Desktop</button>
+          <span class="mob__thumb" aria-hidden="true"></span>
+        </div>
+        <div class="mob__stage" aria-hidden="true">
+          <div class="mob__phone"><i class="mp__bar"></i><i class="mp__title"></i><i class="mp__line"></i><i class="mp__line s"></i><span class="mp__call">Jetzt anrufen</span></div>
+          <div class="mob__desk"><div class="md__nav"><i></i><i></i><i></i><span></span></div><div class="md__hero"><div><i class="md__t"></i><i class="md__l"></i><i class="md__l s"></i><span class="md__btn">Termin buchen</span></div><div class="md__img"></div></div></div>
+        </div>
+      </div>
+      <p class="fact__src">${esc(f.mobil.quelle)}</p>
+    </article>
+    <article class="fact">
+      <div class="fact__copy"><p class="fact__label">${esc(f.struktur.label)}</p><h3>${esc(f.struktur.titel)}</h3><p class="fact__text">${esc(f.struktur.text)}</p></div>
+      <div class="fact__ui flow">
+        <div class="flow__row"><span class="flow__name">${esc(f.struktur.vorher)}</span><span class="flow__track"><span class="flow__bar flow__bar--old"></span></span></div>
+        <div class="flow__arrow" aria-hidden="true">↓</div>
+        <div class="flow__row"><span class="flow__head"><span class="flow__name flow__name--on">${esc(f.struktur.nachher)}</span><span class="flow__badge">${esc(f.struktur.badge)}</span></span><span class="flow__track"><span class="flow__bar flow__bar--new"></span></span></div>
+      </div>
+      <p class="fact__src">&nbsp;</p>
+    </article>
+  </div>`;
+  })(),
+
   extras: `  <div class="extras">
     <article class="extra extra--care">
       <div class="extra__head"><span class="extra__tag">Bei jeder Website dabei</span><h3>${esc(C.betreuung.titel)}</h3><p class="extra__price">${esc(C.betreuung.preis)}</p></div>

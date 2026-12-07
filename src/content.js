@@ -24,6 +24,34 @@ export const formular = {
   web3formsKey: '',
 };
 
+// ───────── Fakten-Kacheln unter dem großen Scroll-Text ─────────
+// WICHTIG: Zahlen in der Werbung müssen stimmen und belegbar sein (sonst Abmahnrisiko).
+// Ladezeit/Punkte nach dem Launch mit pagespeed.web.dev messen und hier anpassen.
+export const fakten = {
+  speed: {
+    label: 'Geschwindigkeit',
+    titel: 'Unter 1,2\u00A0Sek. Ladezeit',
+    text: 'Wenn eine Seite länger als 3 Sekunden lädt, springt über die Hälfte der Besucher ab, noch bevor sie Ihr Angebot sehen.',
+    quelle: 'Quelle: Google-Studie „The Need for Mobile Speed“ (53 %)',
+    punkte: 99, // PageSpeed-Wert für die Anzeige
+    status: 'Sofort startklar',
+  },
+  mobil: {
+    label: 'Mobile-First',
+    titel: 'Über 60\u00A0% surfen mobil',
+    text: 'Die meisten Kunden suchen unterwegs per Smartphone nach Ihrem Betrieb. Jedes Element ist für den Daumen optimiert.',
+    quelle: 'Quelle: StatCounter via Statista, mobile Seitenaufrufe weltweit 2025',
+  },
+  struktur: {
+    label: 'Klare Struktur',
+    titel: 'Besucher werden zu Kunden',
+    text: 'Keine verwirrenden Menüs. Eine klare Nutzerführung leitet Interessenten direkt zum Anruf, zur Terminbuchung oder Anfrage.',
+    vorher: 'Unklare Baukasten-Seite',
+    nachher: 'Direkte Kontakt-Führung',
+    badge: 'Mehr Anfragen', // nur Zahlen eintragen, die Sie belegen können, z. B. aus echten Kundenprojekten
+  },
+};
+
 // ───────── Pakete (Erstellung der Website) ─────────
 export const pakete = [
   {
