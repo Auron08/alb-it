@@ -61,19 +61,19 @@ export const fakten = {
 export const pakete = [
   {
     name: 'Onepager',
-    preis: 'ab 700 €',
+    preis: 'ab 699 €',
     text: 'Alles Wichtige auf einer Seite. Ideal für Cafés, Bars und kleine Betriebe.',
     punkte: ['Eine Seite mit allen Abschnitten', 'Kontakt und Öffnungszeiten', 'Standortkarte (Google oder Apple Maps)', 'Optimiert für alle Geräte'],
   },
   {
     name: 'Kleine Unternehmenswebsite',
-    preis: 'ab 1.200 €',
+    preis: 'ab 1.199 €',
     text: 'Drei bis vier Unterseiten für Betriebe, die mehr zeigen möchten.',
     punkte: ['3 bis 4 Unterseiten', 'Individuelles Design', 'Standortkarte (Google oder Apple Maps)', 'Optimiert für alle Geräte'],
   },
   {
     name: 'Professionelle Unternehmenswebsite',
-    preis: 'ab 1.800 €',
+    preis: 'ab 1.799 €',
     text: 'Der volle Auftritt für Makler, Restaurants und Betriebe mit Anspruch.',
     punkte: ['Ab 4 Unterseiten', 'Hochwertiges Design mit Animationen', 'Anfrage- oder Reservierungsformulare', 'Standortkarte (Google oder Apple Maps)'],
     empfehlung: true,
@@ -89,7 +89,7 @@ export const pakete = [
 // ───────── Hosting & Betreuung (monatlich, bei jeder Website dabei) ─────────
 export const betreuung = {
   titel: 'Hosting & Betreuung',
-  preis: 'Monatlich, Preis auf Anfrage',
+  preis: 'ab 149 € monatlich',
   text: 'Gehört zu jeder Website dazu. So bleibt Ihre Seite schnell, sicher und aktuell, und Sie müssen sich um nichts Technisches kümmern.',
   enthalten: ['Hosting & SSL-Zertifikat', 'Technische Updates & Sicherheit', 'Kleine Änderungen wie Preise, Öffnungszeiten oder Texte', 'Ein fester Ansprechpartner'],
   nichtEnthalten: 'Neue Seiten, neue Funktionen oder ein komplett neues Design gehören nicht dazu. Das biete ich gern separat an.',
@@ -110,10 +110,16 @@ export const zusaetze = [
     text: 'Ihre Website als laufendes Video für den Fernseher im Büro, im Schaufenster oder im Wartebereich.',
     punkte: ['Im Design Ihrer Website', 'Für Fernseher & Bildschirme vor Ort'],
   },
+  {
+    titel: 'Roomtour-Video',
+    preis: 'ab 49 € monatlich',
+    text: 'Aus Ihren Fotos wird ein Video wie ein Rundgang durch die Räume. Ideal für Ferienwohnungen, Airbnb-Unterkünfte und Immobilien.',
+    punkte: ['Aus Ihren vorhandenen Fotos', 'Wirkt wie ein Durchflug durch die Räume'],
+  },
 ];
 
 // ───────── Leistungen (Kacheln) ─────────
-// bild: web | seo | aeo | host | care | brand | map | form | tv
+// bild: web | seo | aeo | host | care | brand | map | form | tv | tour
 // breit: 2/3 Breite · halb: 1/2 Breite · voll: ganze Breite
 export const leistungen = [
   { bild: 'web', breit: true, titel: 'Webdesign & Webentwicklung', text: 'Individuell gestaltet und sauber programmiert, ohne Baukasten. Die Seite passt zu Ihrem Betrieb und lädt schnell.' },
@@ -122,7 +128,8 @@ export const leistungen = [
   { bild: 'form', halb: true, titel: 'Kontaktformular zum Durchklicken', text: 'Statt eines langen Formulars beantworten Interessenten ein paar Fragen per Klick. Das geht schnell und macht die Anfrage leicht, ein Vorteil gegenüber Seiten mit langen Formularen.' },
   { bild: 'aeo', titel: 'SEO, AEO & GEO', text: 'Ab 99 € monatlich: Ich bereite Ihre Seite so auf, dass Google und KI-Suchen wie ChatGPT Ihren Betrieb finden und richtig beschreiben.' },
   { bild: 'tv', titel: 'Website als Video', text: 'Ab 25 € monatlich: Ihre Website als Video für den Fernseher im Büro oder im Schaufenster.' },
-  { bild: 'brand', titel: 'Branding & Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt online und auf Papier einheitlich aussieht.' },
+  { bild: 'tour', titel: 'Roomtour-Video', text: 'Ab 49 € monatlich: Aus Fotos Ihrer Unterkunft oder Immobilie wird ein Video wie ein Rundgang.' },
+  { bild: 'brand', voll: true, titel: 'Branding & Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt online und auf Papier einheitlich aussieht.' },
 ];
 
 // ───────── Referenzen / Konzeptdesigns (Akkordeon-Galerie) ─────────
@@ -150,7 +157,7 @@ export const ablauf = [
 
 // ───────── Häufige Fragen ─────────
 export const faq = [
-  { frage: 'Warum gehört Hosting & Betreuung immer dazu?', antwort: 'Weil eine Website nach dem Start gepflegt werden muss. Ich halte sie technisch aktuell und sicher und ändere Kleinigkeiten wie Preise, Öffnungszeiten oder Texte für Sie. Neue Seiten, neue Funktionen oder ein neues Design sind nicht enthalten, die biete ich separat an. Den monatlichen Preis stimmen wir passend zu Ihrem Projekt ab.' },
+  { frage: 'Warum gehört Hosting & Betreuung immer dazu?', antwort: 'Weil eine Website nach dem Start gepflegt werden muss. Ich halte sie technisch aktuell und sicher und ändere Kleinigkeiten wie Preise, Öffnungszeiten oder Texte für Sie. Neue Seiten, neue Funktionen oder ein neues Design sind nicht enthalten, die biete ich separat an. Die Betreuung beginnt ab 149 € im Monat, der genaue Preis richtet sich nach Ihrem Projekt.' },
   { frage: 'Was brauchen Sie von mir?', antwort: 'Vor allem Ihre Inhalte: Texte, Bilder, Öffnungszeiten und Kontaktdaten. Was noch fehlt, klären wir im ersten Gespräch.' },
   { frage: 'Wie lange dauert es, bis meine Website online ist?', antwort: 'Das hängt vom Umfang ab und davon, wie schnell Texte und Bilder vorliegen. Einen realistischen Zeitplan bekommen Sie zusammen mit dem Angebot.' },
   { frage: 'Können Sie Platz 1 bei Google garantieren?', antwort: 'Nein, das kann niemand seriös versprechen. Mit SEO, AEO & GEO sorge ich dafür, dass Google und KI-Suchen Ihren Betrieb gut verstehen und finden. Das ist eine eigene Leistung.' },

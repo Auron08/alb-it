@@ -6,6 +6,7 @@ import { initShinyText } from './shiny.js';
 import { initAccordionGallery } from './accordion.js';
 import { initJellyNav } from './jelly.js';
 import { initGift } from './gift.js';
+import { initPixelCard } from './pixelcard.js';
 import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,6 +47,13 @@ document.querySelectorAll('[data-home]').forEach((a) => {
 });
 
 initAnfrage({ lenis });
+
+// Leistungen: Pixel-Effekt beim Überfahren
+document.querySelectorAll('.tile, .extra').forEach((el) => initPixelCard(el, {
+  colors: ['#8f1838', '#8f1838', '#8f1838'], glowColor: '#cbd5e1', shape: 'square', origin: 'center',
+  gap: 5, pixelSize: 1.6, speed: 35, revealDuration: 600, spotlight: 0.5, glow: 0.5, opacity: 0.35,
+  fade: 0.7, trigger: 'hover', radius: 24, clickPulse: true, intro: true, theme: 'dark', reduced,
+}));
 initGift({ lenis, reduced });
 
 // Navigation: beim Runterscrollen ausblenden, beim Hochscrollen zeigen

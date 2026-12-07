@@ -19,6 +19,7 @@ const bilder = {
   brand: '<div class="tile__visual vis-brand" aria-hidden="true"><span style="--c:#8F1838"></span><span style="--c:#D8D8D8"></span><span style="--c:#1c1c1e"></span><b>Aa</b></div>',
   form: '<div class="tile__visual vis-form" aria-hidden="true"><div class="q">Welches Paket interessiert Sie?</div><div class="opts"><span>Onepager</span><span class="on">Unternehmenswebsite</span><span>Weiß ich noch nicht</span></div><div class="bar"><i></i></div></div>',
   tv: '<div class="tile__visual vis-tv" aria-hidden="true"><div class="tv"><div class="tv__screen"><i class="t"></i><i></i><i class="s"></i><span class="tv__play"></span></div></div><div class="tv__stand"></div></div>',
+  tour: '<div class="tile__visual vis-tour" aria-hidden="true"><div class="room r1"></div><div class="room r2"></div><div class="room r3"></div><span class="path"></span><span class="cam"></span></div>',
   map: '<div class="tile__visual vis-map" aria-hidden="true"><div class="map"><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i><i class="river"></i><span class="pin"></span></div><div class="addr">Ihr Betrieb · Route planen</div></div>',
 };
 
