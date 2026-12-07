@@ -68,21 +68,21 @@ export const pakete = [
   {
     name: 'Kleine Unternehmenswebsite',
     preis: 'ab 1.200 €',
-    text: 'Mehrere Unterseiten für Betriebe, die mehr zeigen möchten.',
-    punkte: ['Mehrere Unterseiten', 'Individuelles Design', 'Standortkarte (Google oder Apple Maps)', 'Optimiert für alle Geräte'],
+    text: 'Drei bis vier Unterseiten für Betriebe, die mehr zeigen möchten.',
+    punkte: ['3 bis 4 Unterseiten', 'Individuelles Design', 'Standortkarte (Google oder Apple Maps)', 'Optimiert für alle Geräte'],
   },
   {
     name: 'Professionelle Unternehmenswebsite',
     preis: 'ab 1.800 €',
     text: 'Der volle Auftritt für Makler, Restaurants und Betriebe mit Anspruch.',
-    punkte: ['Umfangreiche Seitenstruktur', 'Hochwertiges Design mit Animationen', 'Anfrage- oder Reservierungsformulare', 'Standortkarte (Google oder Apple Maps)'],
+    punkte: ['Ab 4 Unterseiten', 'Hochwertiges Design mit Animationen', 'Anfrage- oder Reservierungsformulare', 'Standortkarte (Google oder Apple Maps)'],
     empfehlung: true,
   },
   {
     name: 'Individuelles Projekt',
     preis: 'Preis auf Anfrage',
-    text: 'Besondere Funktionen, größere Projekte oder etwas ganz Eigenes.',
-    punkte: ['Umfang nach Absprache', 'Sonderfunktionen & Schnittstellen', 'Branding & Logo', 'Persönliche Beratung'],
+    text: 'Für alles, was über eine klassische Website hinausgeht.',
+    punkte: ['Seitenanzahl nach Wunsch', '3D-Elemente & bewegte Hintergründe', 'Social Media mit Videos einbinden', 'Schnittstellen nach Wunsch, z.\u00A0B. Immowelt', 'Klick-Kontaktformulare & interaktive Buttons', 'Einrichtung vor Ort nach Vereinbarung'],
   },
 ];
 
@@ -95,23 +95,34 @@ export const betreuung = {
   nichtEnthalten: 'Neue Seiten, neue Funktionen oder ein komplett neues Design gehören nicht dazu. Das biete ich gern separat an.',
 };
 
-// ───────── Zusatzleistung: Sichtbarkeit ─────────
-export const zusatz = {
-  titel: 'SEO, AEO & GEO',
-  preis: '',              // z. B. 'ab 300 €' – leer = gelber Platzhalter
-  text: 'Damit Kunden Sie bei Google finden und KI-Suchen wie ChatGPT Ihren Betrieb nennen können. Als eigene Leistung, zu jeder Website buchbar.',
-  punkte: ['Google-Unternehmensprofil', 'Lokale Suchbegriffe & Texte', 'Strukturierte Daten für KI-Suchen'],
-};
+// ───────── Zusatzleistungen (monatlich, frei dazubuchbar) ─────────
+export const zusaetze = [
+  {
+    titel: 'SEO, AEO & GEO',
+    preis: 'ab 99 € monatlich',
+    text: 'Damit Kunden Sie bei Google finden und KI-Suchen wie ChatGPT Ihren Betrieb nennen. Der genaue Preis richtet sich nach Ihrer Website.',
+    punkte: ['Google-Unternehmensprofil', 'Lokale Suchbegriffe & Texte', 'Strukturierte Daten für KI-Suchen'],
+  },
+  {
+    titel: 'Ihre Website als Video',
+    preis: 'ab 25 € monatlich',
+    zusatzPreis: 'zzgl. einmaliger Einrichtung nach Umfang',
+    text: 'Ihre Website als laufendes Video für den Fernseher im Büro, im Schaufenster oder im Wartebereich.',
+    punkte: ['Im Design Ihrer Website', 'Für Fernseher & Bildschirme vor Ort'],
+  },
+];
 
 // ───────── Leistungen (Kacheln) ─────────
-// bild: web | seo | aeo | host | care | brand | map
+// bild: web | seo | aeo | host | care | brand | map | form | tv
 // breit: 2/3 Breite · halb: 1/2 Breite · voll: ganze Breite
 export const leistungen = [
   { bild: 'web', breit: true, titel: 'Webdesign & Webentwicklung', text: 'Individuell gestaltet und sauber programmiert, ohne Baukasten. Die Seite passt zu Ihrem Betrieb und lädt schnell.' },
   { bild: 'map', titel: 'Standortkarte inklusive', text: 'Jede Website zeigt Ihren Standort mit Google Maps oder Apple Maps.' },
   { bild: 'host', halb: true, titel: 'Hosting, Wartung & Betreuung', text: 'Server, SSL, Sicherheits-Updates und kleine Änderungen wie Preise oder Öffnungszeiten. Sie schreiben mir kurz, ich kümmere mich.' },
-  { bild: 'brand', halb: true, titel: 'Branding & Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt online und auf Papier einheitlich aussieht.' },
-  { bild: 'aeo', voll: true, titel: 'SEO, AEO & GEO', text: 'Eigene Leistung, zu jeder Website buchbar: Ich bereite Ihre Seite so auf, dass Google und KI-Suchen wie ChatGPT Ihren Betrieb finden und richtig beschreiben.' },
+  { bild: 'form', halb: true, titel: 'Kontaktformular zum Durchklicken', text: 'Statt eines langen Formulars beantworten Interessenten ein paar Fragen per Klick. Das geht schnell und macht die Anfrage leicht, ein Vorteil gegenüber Seiten mit langen Formularen.' },
+  { bild: 'aeo', titel: 'SEO, AEO & GEO', text: 'Ab 99 € monatlich: Ich bereite Ihre Seite so auf, dass Google und KI-Suchen wie ChatGPT Ihren Betrieb finden und richtig beschreiben.' },
+  { bild: 'tv', titel: 'Website als Video', text: 'Ab 25 € monatlich: Ihre Website als Video für den Fernseher im Büro oder im Schaufenster.' },
+  { bild: 'brand', titel: 'Branding & Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt online und auf Papier einheitlich aussieht.' },
 ];
 
 // ───────── Referenzen / Konzeptdesigns (Akkordeon-Galerie) ─────────

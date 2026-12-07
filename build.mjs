@@ -17,6 +17,8 @@ const bilder = {
   host: '<div class="tile__visual vis-host" aria-hidden="true"><div class="url"><span class="lock"></span>ihre-firma.de</div><div class="ok"><span class="pulse"></span>online · aktuell</div></div>',
   care: '<div class="tile__visual vis-care" aria-hidden="true"><div><i>✓</i>Sicherheits-Update</div><div><i>✓</i>Öffnungszeiten geändert</div><div><i>✓</i>Neue Preise eingetragen</div></div>',
   brand: '<div class="tile__visual vis-brand" aria-hidden="true"><span style="--c:#8F1838"></span><span style="--c:#D8D8D8"></span><span style="--c:#1c1c1e"></span><b>Aa</b></div>',
+  form: '<div class="tile__visual vis-form" aria-hidden="true"><div class="q">Welches Paket interessiert Sie?</div><div class="opts"><span>Onepager</span><span class="on">Unternehmenswebsite</span><span>Weiß ich noch nicht</span></div><div class="bar"><i></i></div></div>',
+  tv: '<div class="tile__visual vis-tv" aria-hidden="true"><div class="tv"><div class="tv__screen"><i class="t"></i><i></i><i class="s"></i><span class="tv__play"></span></div></div><div class="tv__stand"></div></div>',
   map: '<div class="tile__visual vis-map" aria-hidden="true"><div class="map"><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i><i class="river"></i><span class="pin"></span></div><div class="addr">Ihr Betrieb · Route planen</div></div>',
 };
 
@@ -90,12 +92,12 @@ const html = {
       <ul>${C.betreuung.enthalten.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <p class="extra__note">${esc(C.betreuung.nichtEnthalten)}</p>
     </article>
-    <article class="extra">
-      <div class="extra__head"><span class="extra__tag extra__tag--muted">Zusatzleistung</span><h3>${esc(C.zusatz.titel)}</h3><p class="extra__price">${val(C.zusatz.preis, 'Preis folgt, z. B. ab … €')}</p></div>
-      <p class="extra__text">${esc(C.zusatz.text)}</p>
-      <ul>${C.zusatz.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${C.zusaetze.map((z) => `    <article class="extra">
+      <div class="extra__head"><span class="extra__tag extra__tag--muted">Zusatzleistung</span><h3>${esc(z.titel)}</h3><p class="extra__price">${val(z.preis, 'Preis folgt')}</p>${z.zusatzPreis ? `<p class="extra__sub">${esc(z.zusatzPreis)}</p>` : ''}</div>
+      <p class="extra__text">${esc(z.text)}</p>
+      <ul>${z.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <a class="btn btn--ghost" href="#kontakt" data-anfrage>Anfragen</a>
-    </article>
+    </article>`).join('\n')}
   </div>
   <p class="pricing__note">Die Preise oben sind Startpreise für die Erstellung der Website. Das Paket für Hosting &amp; Betreuung kommt bei jeder Website monatlich hinzu.</p>`,
 
