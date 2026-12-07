@@ -3,6 +3,8 @@ export function initGift({ lenis, reduced = false } = {}) {
   const gift = document.querySelector('.gift');
   const dialog = document.getElementById('aktion');
   if (!gift || !dialog) return;
+  // Aktion abgelaufen? Dann Geschenk und Pop-up gar nicht erst zeigen.
+  if (gift.dataset.bis && new Date() > new Date(`${gift.dataset.bis}T23:59:59`)) { gift.remove(); dialog.remove(); return; }
 
   // erscheint kurz nach dem Laden
   setTimeout(() => gift.classList.add('is-in'), reduced ? 0 : 1400);

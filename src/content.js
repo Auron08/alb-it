@@ -25,6 +25,10 @@ export const social = [];
 
 // ───────── Hinweis zu KI-Bildern (EU-KI-Verordnung, Art. 50) ─────────
 // Erscheint unter den Beispielen und im Impressum. Leer lassen = wird nicht angezeigt.
+// ───────── Hinweis unter den Preisen (Preisangabenverordnung) ─────────
+// Kleinunternehmer: kein „inkl. MwSt.“, sondern Hinweis auf § 19 UStG.
+export const preisHinweis = 'Alle Preise sind Endpreise. Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer berechnet und ausgewiesen.';
+
 export const kiHinweis = 'Einige Bilder und Videos der Konzeptdesigns wurden mit Hilfe künstlicher Intelligenz (KI) erstellt oder bearbeitet.';
 
 export const kontakt = {
@@ -200,13 +204,14 @@ export const fragen = [
 // gueltig / bedingungen: leer lassen = wird nicht angezeigt.
 export const aktion = {
   aktiv: true,
+  bis: '2027-01-31',  // letzter Tag der Aktion. Danach blendet sich das Geschenk automatisch aus.
   badge: 'Weihnachts-Special',
   titel: '10 % Rabatt für Sie & Ihren Freund',
-  text: 'Bringen Sie einen Freund, Bekannten oder Geschäftspartner für eine neue Website zu mir und sichern Sie sich 10 % Rabatt auf Ihr eigenes Projekt. Einfach bei der Anfrage kurz den Namen nennen.',
+  text: 'Empfehlen Sie alb-it einem Freund, Bekannten oder Geschäftspartner für eine neue Website: Sie beide erhalten 10 % Rabatt auf die Erstellung Ihrer Website. Nennen Sie bei der Anfrage einfach kurz den Namen.',
   button: 'Anfrage mit 10 %-Bonus starten',
   kennwort: 'Weihnachts-Empfehlung 10 %',
-  gueltig: '',      // z. B. 'Gültig für Anfragen bis 31.01.2027'
-  bedingungen: '',  // z. B. 'Gilt auf den Preis der Website-Erstellung, nicht auf Hosting & Betreuung.'
+  gueltig: 'Gültig für Aufträge, die bis zum 31.01.2027 erteilt werden.',
+  bedingungen: 'Bedingungen: Der Rabatt gilt nur auf den Preis der Website-Erstellung, nicht auf Hosting & Betreuung oder monatliche Zusatzleistungen. Beide erhalten den Rabatt, sobald auch die empfohlene Person einen Auftrag erteilt. Nicht mit anderen Rabatten kombinierbar.',
 };
 
 // ───────── Weitere Anfrage-Formulare (Klick-Fragen) ─────────

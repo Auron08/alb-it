@@ -101,7 +101,7 @@ ${C.zusaetze.map((z) => `    <article class="extra">
       <a class="btn btn--ghost" href="#kontakt" data-anfrage${z.formular ? ` data-formular="${z.formular}"` : ''}>Anfragen</a>
     </article>`).join('\n')}
   </div>
-  <p class="pricing__note">Die Preise oben sind Startpreise für die Erstellung der Website. Das Paket für Hosting &amp; Betreuung kommt bei jeder Website monatlich hinzu.</p>`,
+  <p class="pricing__note">Die Preise oben sind Startpreise für die Erstellung der Website. Das Paket für Hosting &amp; Betreuung kommt bei jeder Website monatlich hinzu.${C.preisHinweis ? `<br>${esc(C.preisHinweis)}` : ''}</p>`,
 
   faq: C.faq.map((f) => `    <details><summary>${esc(f.frage)}</summary><p>${esc(f.antwort)}</p></details>`).join('\n'),
 
@@ -127,7 +127,7 @@ ${C.menue.map((m, i) => `        <li class="sm-panel-itemWrap"><a class="sm-pane
   aktion: (() => {
     const a = C.aktion;
     if (!a || !a.aktiv) return '';
-    return `<button class="gift" type="button" aria-haspopup="dialog" aria-controls="aktion" aria-label="${esc(a.badge)}: ${esc(a.titel)} – Details öffnen">
+    return `<button class="gift" type="button"${a.bis ? ` data-bis="${esc(a.bis)}"` : ''} aria-haspopup="dialog" aria-controls="aktion" aria-label="${esc(a.badge)}: ${esc(a.titel)} – Details öffnen">
   <span class="gift__tag" aria-hidden="true">${esc(a.badge)}</span>
   <span class="gift__body" aria-hidden="true">
     <svg class="gift__svg" viewBox="0 0 120 120" width="120" height="120">
