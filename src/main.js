@@ -97,11 +97,25 @@ if (liquidBox) {
   }).catch(() => {});
 }
 
-// ───── Hero: 3D-Logo nachladen (Text steht sofort) ─────
-const heroCanvas = document.querySelector('.hero__canvas');
-let scene = null;
-const startScene = () => import('./scene.js').then((m) => m.initScene(heroCanvas, { reduced })).then((s) => { scene = s; }).catch(() => {});
-('requestIdleCallback' in window) ? requestIdleCallback(startScene, { timeout: 900 }) : setTimeout(startScene, 300);
+// ───── Hero: 3-Sekunden-Aufmerksamkeits-Radar ─────
+const radarBox = document.querySelector('[data-radar]');
+if (radarBox) {
+  const steps = [...document.querySelectorAll('.radar-step')];
+  const mark = (i) => steps.forEach((b, n) => { b.classList.toggle('is-active', n === i); b.setAttribute('aria-pressed', String(n === i)); });
+  import('./radar.js').then(({ initRadar }) => {
+    const radar = initRadar(radarBox, {
+      color: '#8f1838', mode: 'sweep', speed: 1, trail: 0.35, scale: 0.9, ringCount: 6, spokeCount: 9,
+      targets: 6, clutter: 0.35, mouseInteraction: true, lineWidth: 1.75, fade: 0.2, reduced,
+      stations: [{ angle: 40, label: '01' }, { angle: 160, label: '02' }, { angle: 280, label: '03' }],
+      onStation: mark,
+    });
+    steps.forEach((b, i) => {
+      b.addEventListener('click', () => radar?.focus(i));
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') radar?.focus(i); });
+    });
+    if (reduced) radar?.focus(0);
+  }).catch(() => {});
+}
 
 // ───── Statement: weiches Polarlicht im Hintergrund ─────
 const auroraBox = document.querySelector('.statement__aurora');
@@ -132,24 +146,13 @@ if (!reduced) {
   // Einstieg
   gsap.from('.hero__title .line', { yPercent: 110, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
   gsap.from('.hero .label, .hero__lead, .hero__actions', { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.45 });
-  gsap.from('.floater', { opacity: 0, scale: 0.85, y: 40, duration: 1.6, ease: 'expo.out', stagger: 0.08, delay: 0.6 });
+  gsap.from('.radar-mod', { opacity: 0, y: 40, duration: 1.6, ease: 'expo.out', delay: 0.55 });
 
   // Scroll durch den Hero
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: (s) => scene?.setProgress(s.progress) } })
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     .to('.hero__copy', { yPercent: -30, opacity: 0, ease: 'none' }, 0)
+    .to('.radar-mod', { yPercent: -12, opacity: 0.2, ease: 'none' }, 0)
     .to('.hero__liquid', { opacity: 0.35, ease: 'none' }, 0);
-
-  // schwebende Karten: Tiefe beim Scrollen + Maus
-  document.querySelectorAll('.floater').forEach((f) => {
-    const d = parseFloat(f.dataset.depth || 1);
-    gsap.to(f, { y: -260 * d, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to(f.firstElementChild, { y: -14, duration: 2.5 + d, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  });
-  const qx = [...document.querySelectorAll('.floater .mini')].map((el) => ({ el, d: parseFloat(el.parentElement.dataset.depth || 1), x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }) }));
-  window.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / window.innerWidth - 0.5;
-    qx.forEach((q) => q.x(nx * -30 * q.d));
-  }, { passive: true });
 
   // ───── Statement: Wort für Wort ─────
   const st = document.querySelector('[data-reveal-words]');
