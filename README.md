@@ -46,6 +46,15 @@ npm run dev      # baut und startet eine lokale Vorschau
 
 Die Seite ist in dieser Phase noch nicht öffentlich. Ansehen kannst du sie mit `npm run dev`.
 
+## Öffentlich über GitHub Pages (aktuell)
+Die Datei `.github/workflows/pages.yml` baut die Seite bei jedem `git push` automatisch und veröffentlicht sie.
+1. Repository öffentlich machen: GitHub → Repository → **Settings** → ganz unten „Danger Zone“ → **Change visibility** → Public.
+   (GitHub Pages ist mit dem kostenlosen Konto nur für öffentliche Repositories verfügbar. Der Code ist dann für alle sichtbar.)
+2. **Settings → Pages → Build and deployment → Source: „GitHub Actions“** wählen.
+3. `git push` → unter **Actions** läuft „Website veröffentlichen“ (ca. 1–2 Minuten).
+4. Adresse: https://auron08.github.io/alb-it/
+5. In `src/content.js` steht `hosting.anbieter: 'github'`. Wechselst du später zu Cloudflare, dort `'cloudflare'` eintragen.
+
 ## Phase 2: Online gehen mit Cloudflare Pages + Strato-Domain (wenn alles fertig ist)
 1. **Formular:** Auf https://web3forms.com mit deiner E-Mail-Adresse einen kostenlosen Schlüssel holen
    und in `src/content.js` bei `formular.web3formsKey` eintragen.

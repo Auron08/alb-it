@@ -5,6 +5,11 @@
 //  Leere Angaben ('') erscheinen auf der Seite automatisch als gelber Platzhalter.
 // ════════════════════════════════════════════════════════════════
 
+// ───────── Hosting (für die Datenschutzerklärung) ─────────
+// anbieter: 'github' (GitHub Pages) oder 'cloudflare' (Cloudflare Pages)
+// eigeneDomain: true, sobald die Strato-Domain verbunden ist
+export const hosting = { anbieter: 'github', eigeneDomain: false };
+
 export const kontakt = {
   firma: 'alb-it',
   inhaber: '',            // z. B. 'Max Mustermann'
