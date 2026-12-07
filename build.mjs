@@ -229,12 +229,16 @@ ${C.hosting?.anbieter === 'cloudflare'
 ${C.hosting?.eigeneDomain ? '<p>Die Domain ist bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin registriert.</p>' : ''}
 <h2>3. Projektanfrage</h2>
 <p>Wenn Sie über den Anfrage-Assistenten Kontakt aufnehmen, werden Ihre Antworten sowie Name, optional Betrieb und Telefonnummer oder E-Mail-Adresse über den Dienst Web3Forms (betrieben von Web3Creative, Indien) an mich per E-Mail übermittelt, damit ich Ihre Anfrage bearbeiten kann. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Web3Creative verarbeitet die Daten als Auftragsverarbeiter, auch über Dienstleister in der EU und in Drittländern. Die Übermittlung in Drittländer erfolgt auf Grundlage der EU-Standardvertragsklauseln (Durchführungsbeschluss (EU) 2021/914). Die Daten werden gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.</p>
-<h2>4. Kontakt per E-Mail, Telefon oder WhatsApp</h2>
-<p>Wenn Sie mich direkt kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO).${k.whatsapp ? ' ' + todo('Hinweis zu WhatsApp (WhatsApp Ireland Ltd.) ergänzen') : ''}</p>
+<h2>4. Kontakt per E-Mail${k.whatsapp ? ', Telefon oder WhatsApp' : k.telefon ? ' oder Telefon' : ''}</h2>
+<p>Wenn Sie mich direkt kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage auf einen Vertrag zielt, sonst mein berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten (z. B. für Geschäftsbriefe und Rechnungen nach Handels- und Steuerrecht) entgegenstehen.${k.whatsapp ? ' ' + todo('Hinweis zu WhatsApp (WhatsApp Ireland Ltd.) ergänzen') : ''}</p>
 <h2>5. Keine Cookies, kein Tracking</h2>
 <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden direkt von diesem Server geladen, es besteht keine Verbindung zu Google Fonts oder anderen Drittanbietern.</p>
-<h2>6. Ihre Rechte</h2>
-<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+<h2>6. SSL- bzw. TLS-Verschlüsselung</h2>
+<p>Diese Website nutzt aus Sicherheitsgründen eine verschlüsselte Verbindung (HTTPS). Sie erkennen sie am Schloss-Symbol in der Adresszeile Ihres Browsers.</p>
+<h2>7. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Für Ihre Anliegen genügt eine E-Mail an ${k.email ? esc(k.email) : todo('E-Mail-Adresse')}.</p>
+<p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit ich Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeite, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</p>
+<p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig für mich ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
 <p>Stand: ${new Date().toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</p>`);
 
 // ───── Ausgabe ─────
