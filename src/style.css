@@ -74,6 +74,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px var(--pad); transition: transform .5s var(--ease); }
 .nav.is-hidden { transform: translateY(-110%); }
 .nav__logo img { height: 40px; width: auto; }
+.nav__logo, .footer__logo { display: inline-block; border-radius: 10px; transition: transform .4s var(--ease), opacity .3s; }
+.nav__logo:hover, .footer__logo:hover { transform: scale(1.06); }
+.nav__logo:active, .footer__logo:active { transform: scale(.96); }
 /* Jelly-Navigation in Glas-Optik */
 .jelly-radio { --jr-gap: 8px; --jr-radius: 18px; --jr-h: 36px; --jr-font: 13px; --jr-px: 16px; --jr-pad-x: 16px; --jr-pad-y: 6px; --jr-ease-out: cubic-bezier(.23, 1, .32, 1); display: inline-flex; align-items: center; gap: var(--jr-gap); padding: var(--jr-pad-y) var(--jr-pad-x); user-select: none; -webkit-user-select: none; }
 .jelly-radio__chip { position: relative; display: inline-block; text-decoration: none; color: inherit; outline: none; transform-origin: 50% 50%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; will-change: transform; }

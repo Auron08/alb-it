@@ -177,7 +177,7 @@ const page = (title, body) => `<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav"><a class="nav__logo" href="index.html" aria-label="alb-it Startseite"><img src="logo.svg" alt="alb-it" width="64" height="50"></a><span></span><a class="btn btn--ghost nav__cta" href="index.html">Zur Startseite</a></header>
+<header class="nav"><a class="nav__logo" href="./" aria-label="alb-it – zur Startseite"><img src="logo.svg" alt="alb-it" width="64" height="50"></a><span></span><a class="btn btn--ghost nav__cta" href="./">Zur Startseite</a></header>
 <main class="legal">
 ${body}
 </main>

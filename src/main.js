@@ -36,6 +36,15 @@ document.querySelectorAll('a[href^="#"]:not([data-anfrage])').forEach((a) => {
   });
 });
 
+// Logo = Home-Button: auf der Startseite weich nach oben, Adresse ohne #anker
+document.querySelectorAll('[data-home]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+});
+
 initAnfrage({ lenis });
 initGift({ lenis, reduced });
 
