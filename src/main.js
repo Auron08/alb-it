@@ -92,6 +92,17 @@ let scene = null;
 const startScene = () => import('./scene.js').then((m) => m.initScene(heroCanvas, { reduced })).then((s) => { scene = s; }).catch(() => {});
 ('requestIdleCallback' in window) ? requestIdleCallback(startScene, { timeout: 900 }) : setTimeout(startScene, 300);
 
+// ───── Statement: weiches Polarlicht im Hintergrund ─────
+const auroraBox = document.querySelector('.statement__aurora');
+if (auroraBox) {
+  import('./aurora.js').then(({ initSoftAurora }) => initSoftAurora(auroraBox, {
+    speed: 0.4, scale: 1.6, brightness: 1.2, color1: '#f7f7f7', color2: '#8f1838',
+    bandHeight: 0.5, bandSpread: 1, enableMouseInteraction: false, mouseInfluence: 0.25,
+    spectrum: 1, colorSpeed: 0.6, noiseFrequency: 2, noiseAmplitude: 1, tilt: 0,
+    octaveDecay: 0.1, layerOffset: 0, clickPulse: true, intro: true, lightMode: false,
+  })).catch(() => {});
+}
+
 // ───── 3D-Studio unter dem Hero: erst laden, wenn es in die Nähe kommt ─────
 const studio = document.querySelector('[data-studio]');
 if (studio) {
