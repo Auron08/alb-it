@@ -42,15 +42,15 @@ export const fakten = {
     status: 'Sofort startklar',
   },
   mobil: {
-    label: 'Mobile-First',
+    label: 'Fürs Handy gebaut',
     titel: 'Über 60\u00A0% surfen mobil',
-    text: 'Die meisten Kunden suchen unterwegs per Smartphone nach Ihrem Betrieb. Jedes Element ist für den Daumen optimiert.',
+    text: 'Die meisten Kunden suchen unterwegs nach Ihrem Betrieb. Deshalb plane ich jede Seite zuerst fürs Smartphone: gut lesbar, Anruf mit einem Tipp.',
     quelle: 'Quelle: StatCounter via Statista, mobile Seitenaufrufe weltweit 2025',
   },
   struktur: {
     label: 'Klare Struktur',
     titel: 'Besucher werden zu Kunden',
-    text: 'Keine verwirrenden Menüs. Eine klare Nutzerführung leitet Interessenten direkt zum Anruf, zur Terminbuchung oder Anfrage.',
+    text: 'Besucher finden schnell, was sie suchen, und kommen mit einem Klick zu Anruf, Termin oder Anfrage.',
     vorher: 'Unklare Baukasten-Seite',
     nachher: 'Direkte Kontakt-Führung',
     badge: 'Mehr Anfragen', // nur Zahlen eintragen, die Sie belegen können, z. B. aus echten Kundenprojekten
@@ -105,13 +105,13 @@ export const zusatz = {
 
 // ───────── Leistungen (Kacheln) ─────────
 // bild: web | seo | aeo | host | care | brand | map
+// breit: 2/3 Breite · halb: 1/2 Breite · voll: ganze Breite
 export const leistungen = [
-  { bild: 'web', breit: true, titel: 'Webdesign & Webentwicklung', text: 'Individuell gestaltet und sauber programmiert. Keine Baukasten-Vorlage, sondern eine Seite, die zu Ihrem Betrieb passt.' },
-  { bild: 'map', titel: 'Standortkarte inklusive', text: 'Jede Website zeigt, wo Sie zu finden sind, mit Google Maps oder Apple Maps.' },
-  { bild: 'host', titel: 'Hosting & Betreuung', text: 'Server, SSL, Updates und kleine Änderungen wie Preise oder Öffnungszeiten. Monatlich, ohne dass Sie sich kümmern müssen.' },
-  { bild: 'aeo', breit: true, titel: 'SEO, AEO & GEO', text: 'Als eigene Leistung: Ich bereite Ihre Seite so auf, dass Google und KI-Suchen wie ChatGPT Ihren Betrieb verstehen und nennen können.' },
-  { bild: 'care', halb: true, titel: 'Wartung & technische Betreuung', text: 'Sicherheits-Updates und kleine Anpassungen. Sie schreiben mir kurz, ich kümmere mich darum.' },
-  { bild: 'brand', halb: true, titel: 'Branding & digitales Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt überall einheitlich aussieht, online und auf Papier.' },
+  { bild: 'web', breit: true, titel: 'Webdesign & Webentwicklung', text: 'Individuell gestaltet und sauber programmiert, ohne Baukasten. Die Seite passt zu Ihrem Betrieb und lädt schnell.' },
+  { bild: 'map', titel: 'Standortkarte inklusive', text: 'Jede Website zeigt Ihren Standort mit Google Maps oder Apple Maps.' },
+  { bild: 'host', halb: true, titel: 'Hosting, Wartung & Betreuung', text: 'Server, SSL, Sicherheits-Updates und kleine Änderungen wie Preise oder Öffnungszeiten. Sie schreiben mir kurz, ich kümmere mich.' },
+  { bild: 'brand', halb: true, titel: 'Branding & Design', text: 'Logo, Farben und Schrift, damit Ihr Auftritt online und auf Papier einheitlich aussieht.' },
+  { bild: 'aeo', voll: true, titel: 'SEO, AEO & GEO', text: 'Eigene Leistung, zu jeder Website buchbar: Ich bereite Ihre Seite so auf, dass Google und KI-Suchen wie ChatGPT Ihren Betrieb finden und richtig beschreiben.' },
 ];
 
 // ───────── Referenzen / Konzeptdesigns (Akkordeon-Galerie) ─────────
@@ -131,20 +131,18 @@ export const konzepte = [
 
 // ───────── Ablauf ─────────
 export const ablauf = [
-  { titel: 'Kennenlernen', text: 'Wir sprechen über Ihren Betrieb, Ihre Kunden und Ihre Ziele, persönlich oder online. Danach bekommen Sie ein klares Angebot.' },
-  { titel: 'Konzept & Design', text: 'Ich lege die Struktur fest und gestalte das Design. Sie sehen den Entwurf, bevor programmiert wird, und können Änderungen wünschen.' },
-  { titel: 'Entwicklung', text: 'Ich setze die Seite um, optimiere sie für alle Geräte und teste sie gründlich.' },
-  { titel: 'Launch & Betreuung', text: 'Ihre Website geht online. Hosting, Updates und kleine Änderungen übernehme ich auch danach.' },
+  { titel: 'Kennenlernen', text: 'Wir sprechen über Ihren Betrieb und Ihre Ziele, persönlich oder online. Danach bekommen Sie ein schriftliches Angebot.' },
+  { titel: 'Konzept & Design', text: 'Sie sehen den Entwurf, bevor programmiert wird, und können Änderungen wünschen.' },
+  { titel: 'Entwicklung', text: 'Ich programmiere die Seite und teste sie auf allen Geräten.' },
+  { titel: 'Launch & Betreuung', text: 'Ihre Website geht online. Danach kümmere ich mich um Hosting und Pflege.' },
 ];
 
 // ───────── Häufige Fragen ─────────
 export const faq = [
-  { frage: 'Was kostet eine Website bei Ihnen?', antwort: 'Ein Onepager beginnt bei 700 €, eine kleine Unternehmenswebsite bei 1.200 € und eine professionelle Unternehmenswebsite bei 1.800 €. Dazu kommt das monatliche Paket für Hosting & Betreuung. Den genauen Preis bekommen Sie nach unserem ersten Gespräch als klares Angebot.' },
-  { frage: 'Warum gehört Hosting & Betreuung immer dazu?', antwort: 'Weil eine Website nicht fertig ist, wenn sie online geht. Ich halte sie technisch aktuell und sicher und ändere Kleinigkeiten wie Preise oder Öffnungszeiten für Sie. So haben Sie nie eine veraltete Seite und immer einen Ansprechpartner. Den monatlichen Preis stimmen wir passend zu Ihrem Projekt ab.' },
-  { frage: 'Was ist in der Betreuung enthalten und was nicht?', antwort: 'Enthalten sind Hosting, SSL-Zertifikat, technische Updates und kleine Änderungen wie Preise, Öffnungszeiten oder Texte. Neue Seiten, neue Funktionen oder ein komplett neues Design sind nicht enthalten. Die biete ich gern separat an.' },
-  { frage: 'Was bedeutet SEO, AEO & GEO?', antwort: 'SEO sorgt dafür, dass Sie bei Google gefunden werden. AEO und GEO bereiten Ihre Seite so auf, dass KI-Suchen wie ChatGPT oder die KI-Übersicht bei Google Ihren Betrieb verstehen und nennen können. Das ist eine eigene Leistung, die Sie zu jeder Website dazubuchen können. Eine Garantie für Platz 1 kann niemand seriös geben.' },
-  { frage: 'Funktioniert meine Website auch auf dem Handy?', antwort: 'Ja, immer. Jede Website wird für Handy, Tablet, Laptop und PC optimiert und auf allen Geräten getestet, bevor sie online geht.' },
+  { frage: 'Warum gehört Hosting & Betreuung immer dazu?', antwort: 'Weil eine Website nach dem Start gepflegt werden muss. Ich halte sie technisch aktuell und sicher und ändere Kleinigkeiten wie Preise, Öffnungszeiten oder Texte für Sie. Neue Seiten, neue Funktionen oder ein neues Design sind nicht enthalten, die biete ich separat an. Den monatlichen Preis stimmen wir passend zu Ihrem Projekt ab.' },
+  { frage: 'Was brauchen Sie von mir?', antwort: 'Vor allem Ihre Inhalte: Texte, Bilder, Öffnungszeiten und Kontaktdaten. Was noch fehlt, klären wir im ersten Gespräch.' },
   { frage: 'Wie lange dauert es, bis meine Website online ist?', antwort: 'Das hängt vom Umfang ab und davon, wie schnell Texte und Bilder vorliegen. Einen realistischen Zeitplan bekommen Sie zusammen mit dem Angebot.' },
+  { frage: 'Können Sie Platz 1 bei Google garantieren?', antwort: 'Nein, das kann niemand seriös versprechen. Mit SEO, AEO & GEO sorge ich dafür, dass Google und KI-Suchen Ihren Betrieb gut verstehen und finden. Das ist eine eigene Leistung.' },
   { frage: 'Arbeiten Sie nur in Düsseldorf?', antwort: 'Ich sitze in Düsseldorf und treffe Kunden aus der Umgebung gern persönlich. Nach Absprache arbeite ich auch komplett online mit Betrieben aus ganz Deutschland.' },
 ];
 

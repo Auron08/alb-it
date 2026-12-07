@@ -23,7 +23,7 @@ const bilder = {
 const html = {
   konzepte: C.konzepte.map((c) => `    <img src="${esc(c.bild)}" alt="${esc(c.alt || c.titel)}" loading="lazy">`).join('\n'),
 
-  leistungen: C.leistungen.map((l) => `    <article class="tile${l.breit ? ' tile--wide' : ''}${l.halb ? ' tile--half' : ''}">
+  leistungen: C.leistungen.map((l) => `    <article class="tile${l.breit ? ' tile--wide' : ''}${l.halb ? ' tile--half' : ''}${l.voll ? ' tile--full' : ''}">
       ${bilder[l.bild] || ''}
       <h3>${esc(l.titel)}</h3>
       <p>${esc(l.text)}</p>

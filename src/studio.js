@@ -62,7 +62,6 @@ export async function initStudio(root, { reduced = false } = {}) {
   }
   function rr(_, ctx, X, Y, W, H, R) { ctx.beginPath(); ctx.roundRect(X, Y, W, H, R); }
   const FONT = '"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
-  const SERIF = '"Instrument Serif",Georgia,serif';
   const fadeMats = [];   // Materialien, die im Struktur-Modus ausgeblendet werden
   function track(m) { m.transparent = true; m.userData.base = m.opacity; fadeMats.push(m); return m; }
 
@@ -134,7 +133,7 @@ export async function initStudio(root, { reduced = false } = {}) {
     x.fillText('Websites, die', 24 * s, 122 * s);
     x.fillText('Kunden', 24 * s, 152 * s);
     const kw = x.measureText('Kunden ').width;
-    x.fillStyle = '#D8D8D8'; x.font = `italic 400 ${29 * s}px ${SERIF}`; x.fillText('gewinnen.', 24 * s + kw, 152 * s);
+    x.fillStyle = '#D8D8D8'; x.font = `600 ${24 * s}px ${FONT}`; x.fillText('gewinnen.', 24 * s + kw, 152 * s);
     // Fließtext-Zeilen
     x.fillStyle = 'rgba(255,255,255,.14)';
     [150, 132, 96].forEach((L, i) => { rr(0, x, 24 * s, (172 + i * 11) * s, L * s, 4.5 * s, 2.5 * s); x.fill(); });

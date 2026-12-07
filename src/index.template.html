@@ -20,8 +20,8 @@
 <header class="nav" id="top">
   <a class="nav__logo" href="./" data-home aria-label="alb-it – zur Startseite"><img src="logo.svg" alt="alb-it" width="64" height="50"></a>
   <nav class="nav__pill" aria-label="Hauptnavigation">
-    <a class="jelly-radio__chip" href="#leistungen"><span class="jelly-radio__skin">Leistungen</span></a>
     <a class="jelly-radio__chip" href="#arbeiten"><span class="jelly-radio__skin">Beispiele</span></a>
+    <a class="jelly-radio__chip" href="#leistungen"><span class="jelly-radio__skin">Leistungen</span></a>
     <a class="jelly-radio__chip" href="#pakete"><span class="jelly-radio__skin">Preise</span></a>
     <a class="jelly-radio__chip" href="#ueber"><span class="jelly-radio__skin">Über mich</span></a>
     <a class="jelly-radio__chip" href="#kontakt"><span class="jelly-radio__skin">Kontakt</span></a>
@@ -40,9 +40,9 @@
     <p class="label"><span class="label__dot"></span>Webdesign aus Düsseldorf</p>
     <h1 id="hero-title" class="hero__title">
       <span class="line"><span class="shine">Websites, die</span></span>
-      <span class="line"><span class="shine"><em>Eindruck</em> machen.</span></span>
+      <span class="line"><span class="shine">Eindruck machen.</span></span>
     </h1>
-    <p class="hero__lead">Ich gestalte, programmiere und betreue Websites für Makler, Restaurants, Bars, Cafés und alle, die online so gut aussehen wollen, wie sie arbeiten.</p>
+    <p class="hero__lead">Ich baue und betreue Websites für Makler, Restaurants, Bars und Cafés: klare Struktur, schnelle Ladezeit und ein fester Ansprechpartner.</p>
     <div class="hero__actions">
       <a class="btn btn--accent" href="#kontakt" data-anfrage>Projekt anfragen <span class="btn__dot" aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="#arbeiten">Konzepte ansehen</a>
@@ -70,17 +70,100 @@
     </aside>
   </div>
 
-  <a class="hero__scroll" href="#aufbau" aria-label="Weiter nach unten"><span></span></a>
+  <a class="hero__scroll" href="#statement" aria-label="Weiter nach unten"><span></span></a>
 </section>
 
-<!-- 2 · 3D-STUDIO (Aufbau einer Website, interaktiv) -->
+<!-- 2 · STATEMENT (Apple-Style Wort-für-Wort) -->
+<section class="statement" id="statement">
+  <div class="statement__intro">
+    <div class="statement__aurora" aria-hidden="true"></div>
+    <p class="statement__text" data-reveal-words>Ihre Website entscheidet in Sekunden über neue Kunden. Ich baue sie schnell, klar und auf jedem Bildschirm.</p>
+  </div>
+<!--@fakten-->
+</section>
+
+<!-- 3 · KONZEPTE (horizontal) -->
+<section class="work" id="arbeiten" aria-labelledby="work-title">
+  <div class="work__head">
+    <p class="label">01 — Beispiele</p>
+    <h2 id="work-title" class="h2">So könnte Ihre<br>Website aussehen.</h2>
+    <div class="work__side">
+      <p class="sub">Konzepte für Makler, Cafés, Restaurants und Bars. Die Betriebe sind frei erfunden, Aufbau und Technik sind echt.</p>
+      <p class="work__hint">Fahren Sie über eine Karte, ein Klick öffnet sie groß.</p>
+    </div>
+  </div>
+  <div class="work__gallery" aria-label="Konzeptdesigns"></div>
+  <noscript><div class="work__fallback">
+<!--@konzepte-->
+  </div></noscript>
+  <div class="work__cta">
+    <p>Ihr Betrieb fehlt hier noch?</p>
+    <a class="btn btn--light" href="#kontakt" data-anfrage>Projekt anfragen <span class="btn__dot" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- 4 · GERÄTE -->
+<section class="devices" aria-labelledby="devices-title">
+  <div class="devices__head">
+    <p class="label">02 — Für jedes Gerät</p>
+    <h2 id="devices-title" class="h2">Eine Website.<br>Jeder Bildschirm.</h2>
+    <p class="sub">Bei jedem Paket inklusive: Vor dem Start teste ich Ihre Seite auf Handy, Tablet, Laptop und PC.</p>
+  </div>
+
+  <div class="showcase" aria-label="Dieselbe Website auf Handy, Tablet und Laptop">
+    <div class="showcase__glow" aria-hidden="true"></div>
+    <figure class="device device--laptop">
+      <div class="device__lid"><div class="device__screen" data-w="1440" data-h="900"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Laptop" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><span class="device__cam"></span></div>
+      <div class="device__base"><span class="device__notch"></span></div>
+      <span class="device__shadow"></span>
+    </figure>
+    <figure class="device device--tablet">
+      <div class="device__body"><div class="device__screen" data-w="820" data-h="1180"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Tablet" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+      <span class="device__shadow"></span>
+    </figure>
+    <figure class="device device--phone">
+      <div class="device__body"><div class="device__screen" data-w="390" data-h="844"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Handy" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="device__island"></span></div></div>
+      <span class="device__shadow"></span>
+    </figure>
+  </div>
+  <ul class="showcase__legend" aria-hidden="true"><li>Handy</li><li>Tablet</li><li>Laptop</li></ul>
+</section>
+
+<!-- 5 · LEISTUNGEN (Bento) -->
+<section class="services" id="leistungen" aria-labelledby="services-title">
+  <div class="section-head">
+    <p class="label">03 — Leistungen</p>
+    <h2 id="services-title" class="h2">Alles aus einer Hand.</h2>
+    <p class="sub">Gestaltung, Technik und Betreuung von einer Person. Sie haben einen festen Ansprechpartner.</p>
+  </div>
+
+  <div class="bento">
+<!--@leistungen-->
+  </div>
+</section>
+
+<!-- 6 · PAKETE -->
+<section class="pricing" id="pakete" aria-labelledby="pricing-title">
+  <div class="section-head center">
+    <p class="label">04 — Preise</p>
+    <h2 id="pricing-title" class="h2">Klare Preise.</h2>
+    <p class="sub">Feste Startpreise für die Erstellung. Den genauen Preis bekommen Sie nach dem ersten Gespräch als schriftliches Angebot.</p>
+  </div>
+
+  <div class="plans">
+<!--@pakete-->
+  </div>
+<!--@extras-->
+</section>
+
+<!-- 7 · ABLAUF: 3D-Studio + Schritte -->
 <section class="studio-sec" id="aufbau" aria-labelledby="studio-title">
   <div class="studio-sec__head">
     <div>
-      <p class="label">01 — Aufbau</p>
-      <h2 id="studio-title" class="h2">Websites mit<br><em>echter Tiefe.</em></h2>
+      <p class="label">05 — Ablauf</p>
+      <h2 id="studio-title" class="h2">So entsteht<br>Ihre Website.</h2>
     </div>
-    <p class="sub">Jede Seite entsteht Ebene für Ebene: Struktur, Material, Licht. Drehen Sie die Szene und sehen Sie, wie präzise das zusammenspielt.</p>
+    <p class="sub">Erst die Struktur, dann Gestaltung und Technik. Drehen Sie die Szene und wechseln Sie zwischen den Ansichten.</p>
   </div>
 
   <div class="st" data-studio data-mode="studio">
@@ -142,103 +225,15 @@
   </div>
 </section>
 
-<!-- 2 · STATEMENT (Apple-Style Wort-für-Wort) -->
-<section class="statement" id="statement">
-  <div class="statement__intro">
-    <div class="statement__aurora" aria-hidden="true"></div>
-    <p class="statement__text" data-reveal-words>Ihre Website entscheidet in Sekunden über neue Kunden. Ich baue sie schnell, klar und auf jedem Bildschirm.</p>
-  </div>
-<!--@fakten-->
-</section>
-
-<!-- 3 · GERÄTE -->
-<section class="devices" aria-labelledby="devices-title">
-  <div class="devices__head">
-    <p class="label">02 — Für jedes Gerät</p>
-    <h2 id="devices-title" class="h2">Eine Website.<br><em>Jeder Bildschirm.</em></h2>
-    <p class="sub">Jede Seite, die ich baue, ist für Handy, Tablet, Laptop und PC optimiert, und zwar bei jedem Paket. Ich prüfe sie auf allen Geräten, bevor sie online geht.</p>
-  </div>
-
-  <div class="showcase" aria-label="Dieselbe Website auf Handy, Tablet und Laptop">
-    <div class="showcase__glow" aria-hidden="true"></div>
-    <figure class="device device--laptop">
-      <div class="device__lid"><div class="device__screen" data-w="1440" data-h="900"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Laptop" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><span class="device__cam"></span></div>
-      <div class="device__base"><span class="device__notch"></span></div>
-      <span class="device__shadow"></span>
-    </figure>
-    <figure class="device device--tablet">
-      <div class="device__body"><div class="device__screen" data-w="820" data-h="1180"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Tablet" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
-      <span class="device__shadow"></span>
-    </figure>
-    <figure class="device device--phone">
-      <div class="device__body"><div class="device__screen" data-w="390" data-h="844"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Handy" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="device__island"></span></div></div>
-      <span class="device__shadow"></span>
-    </figure>
-  </div>
-  <ul class="showcase__legend" aria-hidden="true"><li>Handy</li><li>Tablet</li><li>Laptop</li></ul>
-</section>
-
-<!-- 5 · MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__row"><span>Webdesign</span><i>/</i><span>SEO</span><i>/</i><span>AEO &amp; GEO</span><i>/</i><span>Hosting</span><i>/</i><span>Wartung</span><i>/</i><span>Branding</span><i>/</i><span>Webdesign</span><i>/</i><span>SEO</span><i>/</i><span>AEO &amp; GEO</span><i>/</i><span>Hosting</span><i>/</i><span>Wartung</span><i>/</i><span>Branding</span><i>/</i></div>
-</div>
-
-<!-- 6 · LEISTUNGEN (Bento) -->
-<section class="services" id="leistungen" aria-labelledby="services-title">
-  <div class="section-head">
-    <p class="label">03 — Leistungen</p>
-    <h2 id="services-title" class="h2">Alles aus <em>einer Hand.</em></h2>
-    <p class="sub">Von der ersten Skizze bis zur Pflege, wenn die Seite längst online ist. Sie haben einen Ansprechpartner, und das bin ich.</p>
-  </div>
-
-  <div class="bento">
-<!--@leistungen-->
-  </div>
-</section>
-
-<!-- 4 · KONZEPTE (horizontal) -->
-<section class="work" id="arbeiten" aria-labelledby="work-title">
-  <div class="work__head">
-    <p class="label">04 — Beispiele</p>
-    <h2 id="work-title" class="h2">So könnte Ihre<br><em>Website aussehen.</em></h2>
-    <div class="work__side">
-      <p class="sub">Entwürfe für Branchen, für die ich besonders gern arbeite. Die Marken sind frei erfunden und zeigen, wie unterschiedlich ein Auftritt wirken kann.</p>
-      <p class="work__hint">Fahren Sie über eine Karte, ein Klick öffnet sie groß.</p>
-    </div>
-  </div>
-  <div class="work__gallery" aria-label="Konzeptdesigns"></div>
-  <noscript><div class="work__fallback">
-<!--@konzepte-->
-  </div></noscript>
-  <div class="work__cta">
-    <p>Ihr Betrieb fehlt hier noch?</p>
-    <a class="btn btn--light" href="#kontakt" data-anfrage>Projekt anfragen <span class="btn__dot" aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- 7 · ABLAUF -->
+<!-- 8 · SCHRITTE -->
 <section class="process" aria-labelledby="process-title">
   <div class="process__aside">
-    <p class="label">05 — Ablauf</p>
-    <h2 id="process-title" class="h2">In vier Schritten<br><em>online.</em></h2>
+    <h2 id="process-title" class="h2">In vier Schritten online.</h2>
     <div class="process__bar" aria-hidden="true"><span></span></div>
   </div>
   <ol class="process__list">
 <!--@ablauf-->
   </ol>
-</section>
-
-<!-- 8 · PAKETE -->
-<section class="pricing" id="pakete" aria-labelledby="pricing-title">
-  <div class="section-head center">
-    <p class="label">06 — Pakete</p>
-    <h2 id="pricing-title" class="h2">Klare Preise.<br><em>Ehrlich kalkuliert.</em></h2>
-  </div>
-
-  <div class="plans">
-<!--@pakete-->
-  </div>
-<!--@extras-->
 </section>
 
 <!-- 9 · ÜBER MICH -->
@@ -247,10 +242,10 @@
     <div class="ph-portrait"><span class="todo">Platzhalter: Ihr Foto</span></div>
   </div>
   <div class="about__copy">
-    <p class="label">07 — Über mich</p>
-    <h2 id="about-title" class="h2">Hinter alb-it<br><em>steht ein Mensch.</em></h2>
-    <p class="about__lead">Ich bin {{inhaber}} und habe alb-it gegründet, weil ich glaube, dass auch kleine Betriebe einen Auftritt verdienen, der mit großen Marken mithalten kann.</p>
-    <p>Neben dem Informatikstudium bringe ich Praxiserfahrung aus der Arbeit bei einem IT-Dienstleister mit. Ich gestalte nicht nur, ich programmiere auch selbst. So bekommen Sie Design und Technik aus einer Hand, ohne Agentur-Umwege.</p>
+    <p class="label">06 — Über mich</p>
+    <h2 id="about-title" class="h2">Ihr Ansprechpartner.</h2>
+    <p class="about__lead">Ich bin {{inhaber}} und habe alb-it gegründet, damit kleine und mittlere Betriebe eine Website bekommen, die professionell wirkt und einfach funktioniert.</p>
+    <p>Neben dem Informatikstudium bringe ich Praxiserfahrung aus der Arbeit bei einem IT-Dienstleister mit. Ich gestalte und programmiere selbst. Sie sprechen also immer direkt mit dem, der Ihre Seite baut.</p>
     <ul class="about__facts">
       <li><b>Düsseldorf</b><span>und Umgebung, online nach Absprache</span></li>
       <li><b>Ein Ansprechpartner</b><span>vom ersten Gespräch bis zur Wartung</span></li>
@@ -262,8 +257,8 @@
 <!-- 10 · FAQ -->
 <section class="faq" aria-labelledby="faq-title">
   <div class="section-head">
-    <p class="label">08 — Häufige Fragen</p>
-    <h2 id="faq-title" class="h2">Gut zu <em>wissen.</em></h2>
+    <p class="label">07 — Häufige Fragen</p>
+    <h2 id="faq-title" class="h2">Häufige Fragen.</h2>
   </div>
   <div class="faq__list">
 <!--@faq-->
@@ -273,8 +268,8 @@
 <!-- 11 · KONTAKT -->
 <section class="contact" id="kontakt" aria-labelledby="contact-title">
   <div class="contact__inner">
-    <p class="label">09 — Kontakt</p>
-    <h2 id="contact-title" class="contact__title">Lassen Sie uns über<br><em>Ihre Website</em> sprechen.</h2>
+    <p class="label">08 — Kontakt</p>
+    <h2 id="contact-title" class="contact__title">Lassen Sie uns über<br>Ihre Website sprechen.</h2>
     <p class="sub">Sechs kurze Fragen, eine Minute Zeit. Danach melde ich mich mit einer ersten Einschätzung.</p>
     <a class="btn btn--accent btn--big" href="#kontakt" data-anfrage>Projekt anfragen <span class="btn__dot" aria-hidden="true">→</span></a>
     <div class="contact__direct">
@@ -282,6 +277,7 @@
     </div>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
