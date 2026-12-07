@@ -7,6 +7,7 @@ import { initAccordionGallery } from './accordion.js';
 import { initJellyNav } from './jelly.js';
 import { initGift } from './gift.js';
 import { initPixelCard } from './pixelcard.js';
+import { initFoldText } from './foldtext.js';
 import { konzepte } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,6 +48,15 @@ document.querySelectorAll('[data-home]').forEach((a) => {
 });
 
 initAnfrage({ lenis });
+
+// „Eine Website. Jeder Bildschirm.“: Buchstaben klappen beim Scrollen auf
+const devTitle = document.getElementById('devices-title');
+if (devTitle) initFoldText(devTitle, {
+  text: 'Eine Website.\nJeder Bildschirm.', foldStyle: 'paper', splitBy: 'char', hinge: 'top', trigger: 'scroll',
+  foldAngle: 92, duration: 0.65, stagger: 0.045, staggerFrom: 'start', ease: 'power3.out', loopDelay: 1.4,
+  hoverRefold: true, refoldRadius: 140, refoldAngle: 45, perspective: 700, creaseShading: 0.55,
+  fontSize: 'clamp(3rem, 10vw, 7rem)', fontWeight: 800,
+});
 
 // Leistungen: Pixel-Effekt beim Überfahren
 document.querySelectorAll('.tile, .extra').forEach((el) => initPixelCard(el, {
