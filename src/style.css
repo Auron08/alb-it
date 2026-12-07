@@ -169,21 +169,45 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .devices { padding: 40px var(--pad) clamp(100px, 14vw, 180px); text-align: center; overflow-x: clip; }
 .devices__head { max-width: 900px; margin: 0 auto; }
 .devices__head .sub { margin-inline: auto; }
-.devices__stage { position: relative; max-width: 1120px; margin: 80px auto 0; height: clamp(300px, 52vw, 620px); }
-.dev { position: absolute; will-change: transform; }
-.dev__screen { position: absolute; overflow: hidden; background: #000; }
-.dev--laptop { left: 6%; right: 14%; top: 0; height: 88%; }
-.dev--laptop .dev__screen { inset: 0 0 5% 0; border-radius: 18px 18px 0 0; border: clamp(6px, 1vw, 12px) solid #1b1b1e; border-bottom-width: clamp(14px, 1.8vw, 22px); box-shadow: 0 0 0 1px #3a3a3e, 0 40px 90px -30px rgba(0, 0, 0, .9); }
-.dev__base { position: absolute; left: -7%; right: -7%; bottom: 0; height: 5.5%; border-radius: 2px 2px 18px 18px; background: linear-gradient(#cfcfd2, #8b8b90 60%, #5a5a5e); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .9); }
-.dev__base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 38%; transform: translateX(-50%); background: #9c9ca1; border-radius: 0 0 10px 10px; }
-.dev--tablet { right: 1%; bottom: 0; width: 26%; aspect-ratio: 3 / 4; }
-.dev--tablet .dev__screen { inset: 0; border-radius: clamp(14px, 2vw, 26px); border: clamp(6px, .9vw, 11px) solid #1b1b1e; box-shadow: 0 0 0 1px #3a3a3e, 0 40px 80px -24px rgba(0, 0, 0, .9); }
-.dev--phone { left: 2%; bottom: 0; width: 13%; aspect-ratio: 9 / 19.5; }
-.dev--phone .dev__screen { inset: 0; border-radius: clamp(16px, 2.4vw, 32px); border: clamp(4px, .6vw, 8px) solid #1b1b1e; box-shadow: 0 0 0 1px #3a3a3e, 0 40px 80px -24px rgba(0, 0, 0, .9); }
-.dev--phone .dev__screen::before { content: ""; position: absolute; z-index: 3; top: 6px; left: 50%; width: 30%; height: 3.2%; min-height: 6px; transform: translateX(-50%); border-radius: 99px; background: #000; }
-.devices__list { display: flex; justify-content: center; gap: clamp(18px, 4vw, 56px); margin-top: 56px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.devices__list li { display: flex; align-items: center; gap: 10px; }
-.devices__list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; }
+/* Studio-Showcase: drei Geräte, gleiche Website, proportional skaliert */
+.devices { background: #0A0A0B; }
+.showcase { position: relative; max-width: 1180px; margin: clamp(48px, 7vw, 90px) auto 0; aspect-ratio: 16 / 8.4; perspective: 2200px; }
+.showcase__glow { position: absolute; left: 50%; top: 42%; width: 78%; aspect-ratio: 2.2; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 214, 170, .10), rgba(255, 190, 140, .035) 55%, transparent 80%); filter: blur(10px); pointer-events: none; }
+.device { position: absolute; margin: 0; transform-style: preserve-3d; will-change: transform; }
+.device__screen { position: absolute; overflow: hidden; background: #160F0B; }
+.device__screen iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #160F0B; }
+.device__shadow { position: absolute; left: 6%; right: 6%; bottom: -3.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0)); filter: blur(6px); z-index: -1; }
+
+/* Laptop (Mitte, hinten) */
+.device--laptop { left: 18%; width: 64%; top: 2%; }
+.device__lid { position: relative; aspect-ratio: 16 / 10.4; border-radius: 2.2% / 3.4%; background: linear-gradient(180deg, #2a2a2d, #1a1a1c); padding: 1.6% 1.6% 2.6%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 0 0 1px #0d0d0e; }
+.device--laptop .device__screen { inset: 1.6% 1.6% 4.2%; border-radius: .6%; }
+.device__cam { position: absolute; top: .7%; left: 50%; width: .7%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #0c0c0d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.device__base { position: relative; height: 0; padding-bottom: 3.1%; margin: 0 -7.5%; border-radius: 0 0 14% 14% / 0 0 100% 100%; background: linear-gradient(180deg, #4a4a4e 0%, #2b2b2e 38%, #19191b 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 18px 30px -16px rgba(0, 0, 0, .9); }
+.device__notch { position: absolute; left: 50%; top: 0; width: 14%; height: 38%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: linear-gradient(180deg, #1c1c1e, #2a2a2d); }
+.device--laptop .device__shadow { bottom: -6%; left: -4%; right: -4%; }
+
+/* Tablet (rechts, leicht gedreht) */
+.device--tablet { right: 1.5%; bottom: 3%; width: 24%; transform: rotateY(-14deg) rotateZ(.4deg); transform-origin: right center; z-index: 2; }
+.device__body { position: relative; border-radius: 9% / 6.4%; background: linear-gradient(145deg, #3b3b3f, #1b1b1d 40%, #121213); padding: 4.2%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 0 0 1px #0b0b0c, 0 40px 60px -30px rgba(0, 0, 0, .9); }
+.device--tablet .device__body { aspect-ratio: 820 / 1180; }
+.device--tablet .device__screen { inset: 4.2%; border-radius: 5.4% / 3.8%; }
+
+/* Handy (links) */
+.device--phone { left: 4%; bottom: 3%; width: 12.4%; transform: rotateY(14deg) rotateZ(-.4deg); transform-origin: left center; z-index: 3; }
+.device--phone .device__body { aspect-ratio: 390 / 844; border-radius: 17% / 7.9%; padding: 4.4%; }
+.device--phone .device__screen { inset: 4.4%; border-radius: 13% / 6%; }
+.device__island { position: absolute; top: 1.8%; left: 50%; width: 30%; height: 3.4%; transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 2; }
+
+.showcase__legend { display: flex; justify-content: center; gap: 22px; margin-top: clamp(36px, 5vw, 64px); font-size: 14px; color: var(--muted); letter-spacing: .01em; }
+.showcase__legend li { display: inline-flex; align-items: center; gap: 22px; }
+.showcase__legend li + li::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #6b6b70; }
+@media (max-width: 760px) {
+  .showcase { aspect-ratio: 16 / 13; }
+  .device--laptop { left: 9%; width: 82%; top: 0; }
+  .device--tablet { width: 31%; right: 0; bottom: 0; }
+  .device--phone { width: 16%; left: 2%; bottom: 0; }
+}
 
 /* ───────── Mini-Websites (Konzepte) ───────── */
 .site { position: absolute; inset: 0; container-type: size; font-family: var(--sans); text-align: left; overflow: hidden; }

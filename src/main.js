@@ -121,10 +121,10 @@ if (!reduced) {
   gsap.to(st.querySelectorAll('.w'), { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: st, start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
   // ───── Geräte fahren zusammen ─────
-  gsap.timeline({ scrollTrigger: { trigger: '.devices__stage', start: 'top 95%', end: 'center 55%', scrub: 1 } })
-    .from('.dev--laptop', { scale: 0.86, y: 80, rotateX: 18, transformPerspective: 1400, ease: 'none' }, 0)
-    .from('.dev--tablet', { xPercent: 60, y: 120, rotate: 6, opacity: 0, ease: 'none' }, 0)
-    .from('.dev--phone', { xPercent: -80, y: 160, rotate: -8, opacity: 0, ease: 'none' }, 0.05);
+  gsap.timeline({ scrollTrigger: { trigger: '.showcase', start: 'top 92%', end: 'center 60%', scrub: 1 } })
+    .from('.device--laptop', { y: 70, scale: 0.94, ease: 'none' }, 0)
+    .from('.device--tablet', { y: 110, opacity: 0, ease: 'none' }, 0.04)
+    .from('.device--phone', { y: 130, opacity: 0, ease: 'none' }, 0.08);
 
   // ───── Ablauf ─────
   document.querySelectorAll('.step').forEach((s) => {
@@ -158,6 +158,20 @@ if (!reduced) {
     });
   }
 }
+
+// Geräte-Vorschau: Website in Originalgröße laden und proportional auf den Bildschirm skalieren
+document.querySelectorAll('.device__screen').forEach((scr) => {
+  const frame = scr.querySelector('iframe');
+  const w = +scr.dataset.w, h = +scr.dataset.h;
+  frame.width = w; frame.height = h;
+  const fit = () => {
+    const s = scr.clientWidth / w;
+    frame.style.transform = `scale(${s})`;
+    frame.style.height = `${scr.clientHeight / s}px`; // füllt den Bildschirm exakt, ohne Stauchen
+  };
+  new ResizeObserver(fit).observe(scr);
+  fit();
+});
 
 // Licht folgt der Maus auf den Leistungs-Kacheln
 document.querySelectorAll('.tile').forEach((t) => {

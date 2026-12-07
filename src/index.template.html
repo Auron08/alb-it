@@ -84,32 +84,23 @@
     <p class="sub">Jede Seite, die ich baue, ist für Handy, Tablet, Laptop und PC optimiert, und zwar bei jedem Paket. Ich prüfe sie auf allen Geräten, bevor sie online geht.</p>
   </div>
 
-  <div class="devices__stage">
-    <div class="dev dev--laptop">
-      <div class="dev__screen"><div class="site site--resto" data-layout="wide">
-        <div class="site__nav"><b>Trattoria Fiume</b><span>Karte</span><span>Über uns</span><span class="pillbtn">Reservieren</span></div>
-        <div class="site__hero"><div class="site__photo ph-resto"></div><div class="site__over"><small>Seit 1998 am Rhein</small><h3>Cucina di casa,<br>mitten in der Altstadt.</h3><span class="pillbtn">Tisch reservieren</span></div></div>
-      </div></div>
-      <div class="dev__base"></div>
-    </div>
-    <div class="dev dev--tablet">
-      <div class="dev__screen"><div class="site site--resto" data-layout="mid">
-        <div class="site__nav"><b>Trattoria Fiume</b><span class="burger"></span></div>
-        <div class="site__photo ph-resto tall"></div>
-        <div class="site__body"><h3>Cucina di casa.</h3><p>Frische Pasta, jeden Tag von Hand.</p><span class="pillbtn">Tisch reservieren</span></div>
-      </div></div>
-    </div>
-    <div class="dev dev--phone">
-      <div class="dev__screen"><div class="site site--resto" data-layout="narrow">
-        <div class="site__nav"><b>Fiume</b><span class="burger"></span></div>
-        <div class="site__photo ph-resto tall"></div>
-        <div class="site__body"><h3>Cucina<br>di casa.</h3><span class="pillbtn">Reservieren</span></div>
-      </div></div>
-    </div>
+  <div class="showcase" aria-label="Dieselbe Website auf Handy, Tablet und Laptop">
+    <div class="showcase__glow" aria-hidden="true"></div>
+    <figure class="device device--laptop">
+      <div class="device__lid"><div class="device__screen" data-w="1440" data-h="900"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Laptop" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><span class="device__cam"></span></div>
+      <div class="device__base"><span class="device__notch"></span></div>
+      <span class="device__shadow"></span>
+    </figure>
+    <figure class="device device--tablet">
+      <div class="device__body"><div class="device__screen" data-w="820" data-h="1180"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Tablet" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+      <span class="device__shadow"></span>
+    </figure>
+    <figure class="device device--phone">
+      <div class="device__body"><div class="device__screen" data-w="390" data-h="844"><iframe src="demo/trattoria.html" title="Konzeptdesign Trattoria Fiume auf dem Handy" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><span class="device__island"></span></div></div>
+      <span class="device__shadow"></span>
+    </figure>
   </div>
-  <ul class="devices__list" aria-label="Geräte">
-    <li>Handy</li><li>Tablet</li><li>Laptop</li><li>PC</li>
-  </ul>
+  <ul class="showcase__legend" aria-hidden="true"><li>Handy</li><li>Tablet</li><li>Laptop</li></ul>
 </section>
 
 <!-- 5 · MARQUEE -->

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trattoria Fiume – Konzeptdesign</title>
+<style>
+  /* Konzeptdesign „Trattoria Fiume“ (fiktive Marke) – wird in der Geräte-Vorschau angezeigt */
+  @font-face { font-family: "Inter Tight"; src: url("../fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; }
+  :root { --bg: #160F0B; --bg2: #1E1510; --ink: #F3E9DD; --muted: #B7A595; --accent: #C85A28; --line: rgba(243, 233, 221, .12); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  .wrap { padding: 0 clamp(22px, 5.5vw, 88px); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: clamp(64px, 8vw, 92px); border-bottom: 1px solid var(--line); }
+  .brand { font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.01em; }
+  .links { display: flex; align-items: center; gap: clamp(22px, 2.6vw, 40px); font-size: 15px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+  .burger { display: none; width: 26px; height: 12px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 7vw, 110px); }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin-top: 18px; font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: clamp(48px, 6.4vw, 104px); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+  .lead { margin-top: 24px; max-width: 40ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .plate { position: relative; aspect-ratio: 1; border-radius: 28px; background: radial-gradient(70% 70% at 60% 35%, #3A2418, var(--bg2)); border: 1px solid var(--line); overflow: hidden; }
+  .plate::before { content: ""; position: absolute; left: 50%; top: 50%; height: 72%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 50%, #F4E8D8 0 46%, #E6D6C2 47% 60%, #D9C6AE 61% 63%, transparent 64%); box-shadow: 0 40px 60px -20px rgba(0, 0, 0, .7); }
+  .plate::after { content: ""; position: absolute; left: 50%; top: 50%; height: 40%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #E58A4E, #C85A28 45%, #8E3A16 75%); filter: blur(.5px); box-shadow: inset 0 -10px 30px rgba(0, 0, 0, .35); }
+  .tag { position: absolute; left: 18px; bottom: 18px; z-index: 2; padding: 8px 14px; border-radius: 99px; background: rgba(22, 15, 11, .78); border: 1px solid var(--line); font-size: 13px; color: var(--ink); backdrop-filter: blur(6px); }
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .info div { padding: 26px 0; border-right: 1px solid var(--line); padding-right: 20px; }
+  .info div + div { padding-left: 24px; }
+  .info div:last-child { border-right: 0; }
+  .info small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .info b { display: block; margin-top: 8px; font-weight: 500; font-size: 16px; }
+
+  /* Tablet */
+  @media (max-width: 1000px) {
+    .links a { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .plate { aspect-ratio: 16 / 11; }
+    h1 { font-size: clamp(54px, 10vw, 84px); }
+  }
+  /* Handy */
+  @media (max-width: 560px) {
+    .links .btn { display: none; }
+    .burger { display: block; }
+    nav { margin-top: 40px; } /* Platz für die Statusleiste/Kamera */
+    .hero { padding-top: 34px; gap: 28px; }
+    h1 { font-size: clamp(44px, 13vw, 58px); }
+    .plate { aspect-ratio: 1; border-radius: 22px; }
+    .info { grid-template-columns: 1fr; }
+    .info div { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0 !important; }
+    .cta .ghost { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <span class="brand">Trattoria Fiume</span>
+      <div class="links"><a>Speisekarte</a><a>Mittagstisch</a><a>Über uns</a><span class="btn">Reservieren</span><span class="burger"></span></div>
+    </nav>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Altstadt · am Rhein</p>
+        <h1>Cucina di casa, frisch jeden Tag.</h1>
+        <p class="lead">Hausgemachte Pasta, Antipasti und Weine aus kleinen Weingütern. Mitten in der Altstadt.</p>
+        <div class="cta"><span class="btn">Tisch reservieren</span><span class="btn ghost">Zur Speisekarte</span></div>
+      </div>
+      <div class="plate"><span class="tag">Tagliatelle al ragù</span></div>
+    </section>
+    <div class="info">
+      <div><small>Heute geöffnet</small><b>12 – 23 Uhr</b></div>
+      <div><small>Mittagstisch</small><b>Mo – Fr</b></div>
+      <div><small>Reservierung</small><b>Online & telefonisch</b></div>
+    </div>
+  </div>
+</body>
+</html>
