@@ -105,6 +105,7 @@ ${C.zusaetze.map((z) => `    <article class="extra">
 
   faq: C.faq.map((f) => `    <details><summary>${esc(f.frage)}</summary><p>${esc(f.antwort)}</p></details>`).join('\n'),
 
+  kihinweis: C.kiHinweis ? `<p class="work__ai">${esc(C.kiHinweis)}</p>` : '',
   menue: `<div class="staggered-menu-wrapper fixed-wrapper" data-position="right" style="--sm-accent:#8f1838">
   <div class="sm-prelayers" aria-hidden="true"><div class="sm-prelayer" style="background:#2a0b15"></div><div class="sm-prelayer" style="background:#8f1838"></div></div>
   <aside id="staggered-menu-panel" class="staggered-menu-panel" aria-label="Menü" aria-hidden="true" inert>
@@ -202,18 +203,19 @@ ${body}
 </html>
 `;
 const anschrift = `${val(k.strasse, 'Straße Hausnummer')}<br>${val(k.plz, 'PLZ')} ${esc(k.ort)}`;
+const fehlt = !k.inhaber || !k.strasse || !k.plz || !k.email || !k.telefon;
 const impressum = page('Impressum', `<h1>Impressum</h1>
-<p class="note">Vorlage: Gelb markierte Angaben in src/content.js ergänzen und das Impressum vor der Veröffentlichung rechtlich prüfen lassen.</p>
+${fehlt ? '<p class="note">Vorlage: Gelb markierte Angaben in src/content.js ergänzen und das Impressum vor der Veröffentlichung rechtlich prüfen lassen.</p>' : ''}
 <h2>Angaben gemäß § 5 DDG</h2>
 <p>${esc(k.firma)}<br>Inhaber: ${val(k.inhaber, 'Vorname Nachname')}<br>${anschrift}</p>
 <h2>Kontakt</h2>
-<p>Telefon: ${val(k.telefon, 'Telefonnummer')}<br>E-Mail: ${val(k.email, 'E-Mail-Adresse')}</p>
-<h2>Umsatzsteuer</h2>
-<p>${val(k.ustId, 'USt-IdNr. gemäß § 27a UStG oder Hinweis auf die Kleinunternehmerregelung nach § 19 UStG')}</p>
-<h2>Verantwortlich für den Inhalt</h2>
+<p>Telefon: ${k.telefon ? `<a href="tel:${esc(k.telefon.replace(/[^+\d]/g, ''))}">${esc(k.telefon)}</a>` : todo('Telefonnummer')}<br>E-Mail: ${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : todo('E-Mail-Adresse')}</p>
+${k.ustId ? `<h2>Umsatzsteuer-ID</h2>\n<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>${esc(k.ustId)}</p>` : ''}
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 <p>${val(k.inhaber, 'Vorname Nachname')}, Anschrift wie oben</p>
 <h2>Verbraucherstreitbeilegung</h2>
 <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+${C.kiHinweis ? `<h2>Hinweis zu KI-generierten Inhalten</h2>\n<p>${esc(C.kiHinweis)}</p>` : ''}
 <h2>Konzeptdesigns</h2>
 <p>Die auf der Startseite gezeigten Marken sind frei erfunden. Ähnlichkeiten mit tatsächlich existierenden Betrieben sind nicht beabsichtigt.</p>`);
 const datenschutz = page('Datenschutz', `<h1>Datenschutz&shy;erklärung</h1>

@@ -23,16 +23,20 @@ export const menue = [
 // Beispiel: { label: 'Instagram', link: 'https://instagram.com/…' }
 export const social = [];
 
+// ───────── Hinweis zu KI-Bildern (EU-KI-Verordnung, Art. 50) ─────────
+// Erscheint unter den Beispielen und im Impressum. Leer lassen = wird nicht angezeigt.
+export const kiHinweis = 'Einige Bilder und Videos der Konzeptdesigns wurden mit Hilfe künstlicher Intelligenz (KI) erstellt oder bearbeitet.';
+
 export const kontakt = {
   firma: 'alb-it',
-  inhaber: '',            // z. B. 'Max Mustermann'
+  inhaber: 'Auron Muharemi',
   strasse: '',            // z. B. 'Musterstraße 1'
   plz: '',                // z. B. '40210'
   ort: 'Düsseldorf',
-  email: '',              // z. B. 'info@alb-it.de'
-  telefon: '',            // z. B. '+49 211 1234567'
+  email: 'alb.it@outlook.de',
+  telefon: '+49 172 7551959',
   whatsapp: '',           // Handynummer, leer lassen = wird nicht angezeigt
-  ustId: '',              // USt-IdNr. oder Satz zur Kleinunternehmerregelung
+  ustId: '',              // USt-IdNr. eintragen, sobald sie da ist. Leer = Abschnitt wird im Impressum ausgeblendet (Pflicht nur, wenn vorhanden).
 };
 
 // ───────── Anfrage-Formular ─────────
